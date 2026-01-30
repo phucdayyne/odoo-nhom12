@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_phong_hop_root" model="ir.ui.menu">
+        <field name="name">Quản Lý Phòng Họp</field>
+        <field name="parent_id" ref="hr.menu_hr_root"/>
+        <field name="web_icon">mo_rong_phong_hop,static/description/icon.png</field>
+    </record>
+
+    <record id="menu_phong_hop_mgmt" model="ir.ui.menu">
+        <field name="name">Phòng Họp</field>
+        <field name="parent_id" ref="menu_phong_hop_root"/>
+    </record>
+
+    <record id="menu_phong_hop_list" model="ir.ui.menu">
+        <field name="name">Danh Sách Phòng</field>
+        <field name="parent_id" ref="menu_phong_hop_mgmt"/>
+        <field name="action" ref="action_phong_hop"/>
+    </record>
+
+    <record id="menu_thiet_bi_phong_list" model="ir.ui.menu">
+        <field name="name">Thiết Bị Phòng</field>
+        <field name="parent_id" ref="menu_phong_hop_mgmt"/>
+        <field name="action" ref="action_thiet_bi_phong"/>
+    </record>
+
+    <record id="menu_dat_phong" model="ir.ui.menu">
+        <field name="name">Đặt &amp; Lịch Họp</field>
+        <field name="parent_id" ref="menu_phong_hop_root"/>
+    </record>
+
+    <record id="menu_dat_phong_list" model="ir.ui.menu">
+        <field name="name">Danh Sách Đặt Phòng</field>
+        <field name="parent_id" ref="menu_dat_phong"/>
+        <field name="action" ref="action_dat_phong"/>
+    </record>
+
+    <record id="menu_dat_phong_calendar" model="ir.ui.menu">
+        <field name="name">Lịch Họp (Calendar)</field>
+        <field name="parent_id" ref="menu_dat_phong"/>
+        <field name="action" ref="action_dat_phong_calendar"/>
+    </record>
+
+    <!-- AI and Telegram Integration Menu -->
+    <record id="menu_ai_integration" model="ir.ui.menu">
+        <field name="name">AI and Notifications</field>
+        <field name="parent_id" ref="menu_phong_hop_root"/>
+    </record>
+
+    <record id="menu_ai_summarization" model="ir.ui.menu">
+        <field name="name">AI Summarization</field>
+        <field name="parent_id" ref="menu_ai_integration"/>
+        <field name="action" ref="action_ai_summarization"/>
+    </record>
+
+    <record id="menu_telegram_notification" model="ir.ui.menu">
+        <field name="name">Telegram Notifications</field>
+        <field name="parent_id" ref="menu_ai_integration"/>
+        <field name="action" ref="action_telegram_notification"/>
+    </record>
+</odoo>

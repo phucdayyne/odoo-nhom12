@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Demo Nhân Viên (phục vụ phân bổ tài sản) -->
+        <record id="demo_tai_san_nhan_vien_01" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV001</field>
+            <field name="ho_ten_dem">Nguyễn Văn</field>
+            <field name="ten">An</field>
+            <field name="email">an.nguyen@example.com</field>
+            <field name="so_dien_thoai">0901001001</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_02" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV002</field>
+            <field name="ho_ten_dem">Trần Thị</field>
+            <field name="ten">Bình</field>
+            <field name="email">binh.tran@example.com</field>
+            <field name="so_dien_thoai">0901001002</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_03" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV003</field>
+            <field name="ho_ten_dem">Phạm Minh</field>
+            <field name="ten">Châu</field>
+            <field name="email">chau.pham@example.com</field>
+            <field name="so_dien_thoai">0901001003</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_04" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV004</field>
+            <field name="ho_ten_dem">Lê Đức</field>
+            <field name="ten">Dũng</field>
+            <field name="email">dung.le@example.com</field>
+            <field name="so_dien_thoai">0901001004</field>
+        </record>
+
+        <!-- Demo data -->
+        <record id="demo_tai_san_laptop" model="tai_san">
+            <field name="ma_tai_san">TS001</field>
+            <field name="ten_tai_san">Laptop Dell Inspiron 15</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_may_tay" />
+            <field name="gia_trinh_ban_dau">25000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2023-01-15</field>
+            <field name="hang_sx">Dell</field>
+            <field name="model">Inspiron 15 5000</field>
+            <field name="kich_thuoc">15.6 inch</field>
+            <field name="trong_luong">2.5</field>
+            <field name="mau_sac">Bạc</field>
+            <field name="mo_ta">Laptop Dell Inspiron 15 inch, dùng cho công việc văn phòng</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_tai_san_ban" model="tai_san">
+            <field name="ma_tai_san">TS002</field>
+            <field name="ten_tai_san">Bàn Làm Việc Gỗ</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_van_phong" />
+            <field name="gia_trinh_ban_dau">5000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2022-06-01</field>
+            <field name="kich_thuoc">120x60x75 cm</field>
+            <field name="mau_sac">Nâu</field>
+            <field name="mo_ta">Bàn gỗ công nghiệp chắc chắn</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_tai_san_may_in" model="tai_san">
+            <field name="ma_tai_san">TS003</field>
+            <field name="ten_tai_san">Máy In HP LaserJet Pro</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_thiet_bi_khac" />
+            <field name="gia_trinh_ban_dau">8500000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2023-03-20</field>
+            <field name="hang_sx">HP</field>
+            <field name="model">M404dn</field>
+            <field name="mau_sac">Trắng</field>
+            <field name="mo_ta">Máy in văn phòng dùng chung</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Tầng 2 - Phòng Hành Chính</field>
+        </record>
+
+        <record id="demo_tai_san_dien_thoai" model="tai_san">
+            <field name="ma_tai_san">TS004</field>
+            <field name="ten_tai_san">Điện Thoại iPhone 13</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_dien_thoai" />
+            <field name="gia_trinh_ban_dau">22000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2024-02-10</field>
+            <field name="hang_sx">Apple</field>
+            <field name="model">iPhone 13 128GB</field>
+            <field name="mau_sac">Xanh</field>
+            <field name="mo_ta">Điện thoại cấp cho nhân viên kinh doanh</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_tai_san_pc" model="tai_san">
+            <field name="ma_tai_san">TS005</field>
+            <field name="ten_tai_san">PC Workstation</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_may_tay" />
+            <field name="gia_trinh_ban_dau">32000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2022-11-05</field>
+            <field name="hang_sx">Lenovo</field>
+            <field name="model">ThinkStation P350</field>
+            <field name="mau_sac">Đen</field>
+            <field name="mo_ta">Máy trạm cho nhóm thiết kế</field>
+            <field name="trang_thai">bao_tri</field>
+            <field name="dia_diem_dat">Tầng 3 - Phòng Thiết Kế</field>
+        </record>
+
+        <record id="demo_tai_san_tu_ho_so" model="tai_san">
+            <field name="ma_tai_san">TS006</field>
+            <field name="ten_tai_san">Tủ Hồ Sơ 4 Ngăn</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_van_phong" />
+            <field name="gia_trinh_ban_dau">3500000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2021-09-12</field>
+            <field name="kich_thuoc">80x40x120 cm</field>
+            <field name="mau_sac">Xám</field>
+            <field name="mo_ta">Tủ lưu trữ hồ sơ hành chính</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Tầng 1 - Phòng Lưu Trữ</field>
+        </record>
+
+        <!-- Demo phân bổ tài sản -->
+        <record id="demo_phan_bo_01" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB001</field>
+            <field name="tai_san_id" ref="demo_tai_san_laptop" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_01" />
+            <field name="ngay_cap_phat">2024-04-01</field>
+            <field name="ly_do_cap_phat">Cấp laptop cho nhân viên mới</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="co_bao_hiem">True</field>
+            <field name="so_bao_hiem">BH-LT-001</field>
+            <field name="ngay_het_hieu_luc">2026-04-01</field>
+        </record>
+
+        <record id="demo_phan_bo_02" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB002</field>
+            <field name="tai_san_id" ref="demo_tai_san_dien_thoai" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_02" />
+            <field name="ngay_cap_phat">2024-06-15</field>
+            <field name="ly_do_cap_phat">Cấp điện thoại cho nhân viên kinh doanh</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_phan_bo_03" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB003</field>
+            <field name="tai_san_id" ref="demo_tai_san_pc" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_03" />
+            <field name="ngay_cap_phat">2023-09-10</field>
+            <field name="ngay_ket_thuc">2025-01-10</field>
+            <field name="ly_do_cap_phat">Máy trạm cho thiết kế</field>
+            <field name="ly_do_hoan_tra">Bảo trì định kỳ</field>
+            <field name="trang_thai">da_hoan_tra</field>
+        </record>
+
+        <!-- Demo lịch sử tài sản -->
+        <record id="demo_lich_su_01" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS001</field>
+            <field name="tai_san_id" ref="demo_tai_san_pc" />
+            <field name="ngay_tao">2025-01-12</field>
+            <field name="loai_hoat_dong">bao_tri</field>
+            <field name="mo_ta">Bảo trì vệ sinh máy, thay keo tản nhiệt</field>
+            <field name="don_vi_thuc_hien">IT nội bộ</field>
+            <field name="chi_phi">800000</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_02" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS002</field>
+            <field name="tai_san_id" ref="demo_tai_san_may_in" />
+            <field name="ngay_tao">2024-10-05</field>
+            <field name="loai_hoat_dong">sua_chua</field>
+            <field name="mo_ta">Thay hộp mực và sửa lỗi kẹt giấy</field>
+            <field name="don_vi_thuc_hien">Đối tác HP</field>
+            <field name="chi_phi">1200000</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_03" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS003</field>
+            <field name="tai_san_id" ref="demo_tai_san_laptop" />
+            <field name="ngay_tao">2024-08-18</field>
+            <field name="loai_hoat_dong">nang_cap</field>
+            <field name="mo_ta">Nâng cấp RAM lên 16GB</field>
+            <field name="don_vi_thuc_hien">IT nội bộ</field>
+            <field name="chi_phi">900000</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_04" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS004</field>
+            <field name="tai_san_id" ref="demo_tai_san_dien_thoai" />
+            <field name="ngay_tao">2025-05-22</field>
+            <field name="loai_hoat_dong">thanh_tra</field>
+            <field name="mo_ta">Kiểm tra tình trạng pin và màn hình</field>
+            <field name="don_vi_thuc_hien">Phòng IT</field>
+            <field name="chi_phi">0</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <!-- Demo Loại Tài Sản bổ sung -->
+        <record id="loai_tai_san_may_in_demo" model="loai_tai_san">
+            <field name="ma_loai">MI001</field>
+            <field name="ten_loai">Máy In</field>
+            <field name="mo_ta">Thiết bị in ấn văn phòng</field>
+            <field name="tieu_chuan">In 2 mặt, kết nối mạng LAN</field>
+        </record>
+
+        <record id="loai_tai_san_may_chieu_demo" model="loai_tai_san">
+            <field name="ma_loai">MC001</field>
+            <field name="ten_loai">Máy Chiếu</field>
+            <field name="mo_ta">Máy chiếu phục vụ hội họp/đào tạo</field>
+            <field name="tieu_chuan">Full HD, 4000 lumens</field>
+        </record>
+
+        <record id="loai_tai_san_mang_demo" model="loai_tai_san">
+            <field name="ma_loai">MN001</field>
+            <field name="ten_loai">Thiết Bị Mạng</field>
+            <field name="mo_ta">Router, Switch, Access Point</field>
+            <field name="tieu_chuan">Gigabit, quản trị tập trung</field>
+        </record>
+
+        <record id="loai_tai_san_noi_that_demo" model="loai_tai_san">
+            <field name="ma_loai">NTC001</field>
+            <field name="ten_loai">Nội Thất Cao Cấp</field>
+            <field name="mo_ta">Nội thất phòng họp/ban điều hành</field>
+        </record>
+
+        <!-- Demo Nhân Viên bổ sung -->
+        <record id="demo_tai_san_nhan_vien_05" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV005</field>
+            <field name="ho_ten_dem">Hoàng</field>
+            <field name="ten">Hải</field>
+            <field name="email">hai.hoang@example.com</field>
+            <field name="so_dien_thoai">0901001005</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_06" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV006</field>
+            <field name="ho_ten_dem">Vũ</field>
+            <field name="ten">Khoa</field>
+            <field name="email">khoa.vu@example.com</field>
+            <field name="so_dien_thoai">0901001006</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_07" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV007</field>
+            <field name="ho_ten_dem">Đỗ Thị</field>
+            <field name="ten">Lan</field>
+            <field name="email">lan.do@example.com</field>
+            <field name="so_dien_thoai">0901001007</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_08" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV008</field>
+            <field name="ho_ten_dem">Ngô</field>
+            <field name="ten">Minh</field>
+            <field name="email">minh.ngo@example.com</field>
+            <field name="so_dien_thoai">0901001008</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_09" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV009</field>
+            <field name="ho_ten_dem">Bùi</field>
+            <field name="ten">Nam</field>
+            <field name="email">nam.bui@example.com</field>
+            <field name="so_dien_thoai">0901001009</field>
+        </record>
+
+        <record id="demo_tai_san_nhan_vien_10" model="nhan_vien">
+            <field name="ma_dinh_danh">TSNV010</field>
+            <field name="ho_ten_dem">Phan Thị</field>
+            <field name="ten">Oanh</field>
+            <field name="email">oanh.phan@example.com</field>
+            <field name="so_dien_thoai">0901001010</field>
+        </record>
+
+        <!-- Demo Tài Sản bổ sung -->
+        <record id="demo_tai_san_may_chieu" model="tai_san">
+            <field name="ma_tai_san">TS007</field>
+            <field name="ten_tai_san">Máy Chiếu Epson EB-2250U</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_may_chieu_demo" />
+            <field name="gia_trinh_ban_dau">18000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2023-07-22</field>
+            <field name="hang_sx">Epson</field>
+            <field name="model">EB-2250U</field>
+            <field name="mau_sac">Trắng</field>
+            <field name="mo_ta">Máy chiếu phục vụ phòng họp</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Tầng 3 - Phòng Họp VIP</field>
+        </record>
+
+        <record id="demo_tai_san_switch" model="tai_san">
+            <field name="ma_tai_san">TS008</field>
+            <field name="ten_tai_san">Switch Cisco 24 Port</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_mang_demo" />
+            <field name="gia_trinh_ban_dau">9500000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2022-03-18</field>
+            <field name="hang_sx">Cisco</field>
+            <field name="model">CBS250-24T</field>
+            <field name="mo_ta">Switch mạng văn phòng</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Phòng Server</field>
+        </record>
+
+        <record id="demo_tai_san_router" model="tai_san">
+            <field name="ma_tai_san">TS009</field>
+            <field name="ten_tai_san">Router MikroTik RB4011</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_mang_demo" />
+            <field name="gia_trinh_ban_dau">6200000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2023-10-05</field>
+            <field name="hang_sx">MikroTik</field>
+            <field name="model">RB4011</field>
+            <field name="mo_ta">Router trung tâm cho hệ thống mạng</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Phòng Server</field>
+        </record>
+
+        <record id="demo_tai_san_ghe" model="tai_san">
+            <field name="ma_tai_san">TS010</field>
+            <field name="ten_tai_san">Ghế Công Thái Học</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_van_phong" />
+            <field name="gia_trinh_ban_dau">4200000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2024-01-12</field>
+            <field name="mau_sac">Đen</field>
+            <field name="mo_ta">Ghế công thái học cho nhân viên thiết kế</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_tai_san_tivi" model="tai_san">
+            <field name="ma_tai_san">TS011</field>
+            <field name="ten_tai_san">TV Samsung 55 inch</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_thiet_bi_khac" />
+            <field name="gia_trinh_ban_dau">14500000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2022-12-02</field>
+            <field name="hang_sx">Samsung</field>
+            <field name="model">UA55AU8000</field>
+            <field name="mau_sac">Đen</field>
+            <field name="mo_ta">TV hiển thị dashboard phòng họp</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Sảnh Tầng 1</field>
+        </record>
+
+        <record id="demo_tai_san_laptop_02" model="tai_san">
+            <field name="ma_tai_san">TS012</field>
+            <field name="ten_tai_san">Laptop HP EliteBook 840</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_may_tay" />
+            <field name="gia_trinh_ban_dau">27000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2023-05-06</field>
+            <field name="hang_sx">HP</field>
+            <field name="model">EliteBook 840 G8</field>
+            <field name="mau_sac">Bạc</field>
+            <field name="mo_ta">Laptop cho quản lý dự án</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_tai_san_dien_thoai_02" model="tai_san">
+            <field name="ma_tai_san">TS013</field>
+            <field name="ten_tai_san">Điện Thoại Samsung S23</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_dien_thoai" />
+            <field name="gia_trinh_ban_dau">23000000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2024-03-01</field>
+            <field name="hang_sx">Samsung</field>
+            <field name="model">Galaxy S23</field>
+            <field name="mau_sac">Tím</field>
+            <field name="mo_ta">Điện thoại cho trưởng nhóm bán hàng</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_tai_san_ket_sat" model="tai_san">
+            <field name="ma_tai_san">TS014</field>
+            <field name="ten_tai_san">Két Sắt Văn Phòng</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_noi_that_demo" />
+            <field name="gia_trinh_ban_dau">7800000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2021-05-10</field>
+            <field name="mau_sac">Xám</field>
+            <field name="mo_ta">Két sắt lưu trữ tài liệu quan trọng</field>
+            <field name="trang_thai">dang_su_dung</field>
+            <field name="dia_diem_dat">Phòng Kế Toán</field>
+        </record>
+
+        <record id="demo_tai_san_may_in_02" model="tai_san">
+            <field name="ma_tai_san">TS015</field>
+            <field name="ten_tai_san">Máy In Canon LBP2900</field>
+            <field name="loai_tai_san_id" ref="loai_tai_san_may_in_demo" />
+            <field name="gia_trinh_ban_dau">3200000</field>
+            <field name="tien_te">vnd</field>
+            <field name="ngay_mua">2020-08-20</field>
+            <field name="hang_sx">Canon</field>
+            <field name="model">LBP2900</field>
+            <field name="mau_sac">Trắng</field>
+            <field name="mo_ta">Máy in dự phòng</field>
+            <field name="trang_thai">hao_mon</field>
+            <field name="dia_diem_dat">Kho Thiết Bị</field>
+        </record>
+
+        <!-- Demo phân bổ tài sản bổ sung -->
+        <record id="demo_phan_bo_04" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB004</field>
+            <field name="tai_san_id" ref="demo_tai_san_laptop_02" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_05" />
+            <field name="ngay_cap_phat">2024-07-01</field>
+            <field name="ly_do_cap_phat">Cấp laptop cho quản lý dự án</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_phan_bo_05" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB005</field>
+            <field name="tai_san_id" ref="demo_tai_san_dien_thoai_02" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_06" />
+            <field name="ngay_cap_phat">2024-07-15</field>
+            <field name="ly_do_cap_phat">Cấp điện thoại cho trưởng nhóm bán hàng</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_phan_bo_06" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB006</field>
+            <field name="tai_san_id" ref="demo_tai_san_ghe" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_07" />
+            <field name="ngay_cap_phat">2024-02-20</field>
+            <field name="ly_do_cap_phat">Bố trí ghế công thái học</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_phan_bo_07" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB007</field>
+            <field name="tai_san_id" ref="demo_tai_san_tivi" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_08" />
+            <field name="ngay_cap_phat">2022-12-10</field>
+            <field name="ngay_ket_thuc">2023-06-10</field>
+            <field name="ly_do_cap_phat">Lắp đặt màn hình dashboard</field>
+            <field name="ly_do_hoan_tra">Điều chuyển phòng ban</field>
+            <field name="trang_thai">da_hoan_tra</field>
+        </record>
+
+        <record id="demo_phan_bo_08" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB008</field>
+            <field name="tai_san_id" ref="demo_tai_san_may_chieu" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_09" />
+            <field name="ngay_cap_phat">2023-08-01</field>
+            <field name="ly_do_cap_phat">Cấp máy chiếu phòng họp</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_phan_bo_09" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB009</field>
+            <field name="tai_san_id" ref="demo_tai_san_switch" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_10" />
+            <field name="ngay_cap_phat">2022-04-01</field>
+            <field name="ly_do_cap_phat">Triển khai hạ tầng mạng</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <record id="demo_phan_bo_10" model="phan_bo_tai_san">
+            <field name="ma_phan_bo">PB010</field>
+            <field name="tai_san_id" ref="demo_tai_san_router" />
+            <field name="nhan_vien_id" ref="demo_tai_san_nhan_vien_05" />
+            <field name="ngay_cap_phat">2023-10-06</field>
+            <field name="ly_do_cap_phat">Cấu hình router trung tâm</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+
+        <!-- Demo lịch sử tài sản bổ sung -->
+        <record id="demo_lich_su_05" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS005</field>
+            <field name="tai_san_id" ref="demo_tai_san_may_chieu" />
+            <field name="ngay_tao">2024-09-12</field>
+            <field name="loai_hoat_dong">bao_tri</field>
+            <field name="mo_ta">Vệ sinh bộ lọc và kiểm tra bóng đèn</field>
+            <field name="don_vi_thuc_hien">Đối tác Epson</field>
+            <field name="chi_phi">500000</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_06" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS006</field>
+            <field name="tai_san_id" ref="demo_tai_san_switch" />
+            <field name="ngay_tao">2023-05-15</field>
+            <field name="loai_hoat_dong">nang_cap</field>
+            <field name="mo_ta">Cập nhật firmware và cấu hình VLAN</field>
+            <field name="don_vi_thuc_hien">Phòng IT</field>
+            <field name="chi_phi">0</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_07" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS007</field>
+            <field name="tai_san_id" ref="demo_tai_san_router" />
+            <field name="ngay_tao">2024-01-10</field>
+            <field name="loai_hoat_dong">sua_chua</field>
+            <field name="mo_ta">Thay nguồn do quá tải</field>
+            <field name="don_vi_thuc_hien">Đối tác MikroTik</field>
+            <field name="chi_phi">700000</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_08" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS008</field>
+            <field name="tai_san_id" ref="demo_tai_san_tivi" />
+            <field name="ngay_tao">2023-03-02</field>
+            <field name="loai_hoat_dong">thanh_tra</field>
+            <field name="mo_ta">Kiểm tra chất lượng hiển thị</field>
+            <field name="don_vi_thuc_hien">Phòng IT</field>
+            <field name="chi_phi">0</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_09" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS009</field>
+            <field name="tai_san_id" ref="demo_tai_san_ket_sat" />
+            <field name="ngay_tao">2024-11-20</field>
+            <field name="loai_hoat_dong">bao_tri</field>
+            <field name="mo_ta">Bảo trì khóa và dầu bôi trơn</field>
+            <field name="don_vi_thuc_hien">Nhà cung cấp</field>
+            <field name="chi_phi">300000</field>
+            <field name="ket_qua">thanh_cong</field>
+        </record>
+
+        <record id="demo_lich_su_10" model="lich_su_tai_san">
+            <field name="ma_lich_su">LS010</field>
+            <field name="tai_san_id" ref="demo_tai_san_may_in_02" />
+            <field name="ngay_tao">2025-02-14</field>
+            <field name="loai_hoat_dong">khac</field>
+            <field name="mo_ta">Đánh giá tình trạng, đề xuất thay mới</field>
+            <field name="don_vi_thuc_hien">Phòng Hành Chính</field>
+            <field name="chi_phi">0</field>
+            <field name="ket_qua">dang_thuc_hien</field>
+        </record>
+
+    </data>
+</odoo>

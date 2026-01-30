@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tài Sản - Tree View -->
+        <record id="view_tai_san_tree" model="ir.ui.view">
+            <field name="name">Tài Sản - Tree</field>
+            <field name="model">tai_san</field>
+            <field name="arch" type="xml">
+                <tree string="Tài Sản" decoration-danger="trang_thai == 'huy'" decoration-warning="trang_thai == 'bao_tri'">
+                    <field name="ma_tai_san" />
+                    <field name="ten_tai_san" />
+                    <field name="loai_tai_san_id" />
+                    <field name="nhan_vien_hien_tai_id" />
+                    <field name="trang_thai" />
+                    <field name="gia_trinh_ban_dau" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Tài Sản - Form View -->
+        <record id="view_tai_san_form" model="ir.ui.view">
+            <field name="name">Tài Sản - Form</field>
+            <field name="model">tai_san</field>
+            <field name="arch" type="xml">
+                <form string="Tài Sản">
+                    <header>
+                        <button name="action_set_dang_su_dung" string="Đang Sử Dụng" type="object" class="btn-success" 
+                            attrs="{'invisible': [('trang_thai', '=', 'dang_su_dung')]}" />
+                        <button name="action_set_bao_tri" string="Bảo Trì" type="object" class="btn-warning" />
+                        <button name="action_set_huy" string="Hủy" type="object" class="btn-danger" 
+                            attrs="{'invisible': [('trang_thai', '=', 'huy')]}" />
+                        <field name="trang_thai" widget="statusbar" options="{'clickable': True}" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_phan_bo" string="Phân Bổ" type="object" class="oe_stat_button" icon="fa-exchange">
+                                <field name="phan_bo_ids" widget="statinfo" string="Lần Phân Bổ" />
+                            </button>
+                            <button name="action_view_lich_su" string="Lịch Sử" type="object" class="oe_stat_button" icon="fa-history">
+                                <field name="lich_su_ids" widget="statinfo" string="Hoạt Động" />
+                            </button>
+                        </div>
+                        <h1>
+                            <field name="ma_tai_san" />
+                        </h1>
+                        <group>
+                            <group string="Thông Tin Cơ Bản">
+                                <field name="ten_tai_san" />
+                                <field name="loai_tai_san_id" />
+                                <field name="hang_sx" />
+                                <field name="model" />
+                            </group>
+                            <group string="Nhân Viên">
+                                <field name="nhan_vien_hien_tai_id" readonly="1" />
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Giá Trị">
+                                <field name="gia_trinh_ban_dau" />
+                                <field name="gia_tri_hien_tai" readonly="1" />
+                                <field name="tien_te" />
+                            </group>
+                            <group string="Thông Tin Mua">
+                                <field name="ngay_mua" />
+                                <field name="ngay_tao" />
+                                <field name="han_bao_hanh" />
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Thông Tin Vật Lý">
+                                <field name="kich_thuoc" />
+                                <field name="trong_luong" />
+                                <field name="mau_sac" />
+                                <field name="so_hieu_may" />
+                            </group>
+                            <group string="Địa Điểm">
+                                <field name="dia_diem_dat" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Mô Tả">
+                                <field name="mo_ta" />
+                            </page>
+                            <page string="Ảnh">
+                                <field name="anh_tai_san" widget="image" />
+                            </page>
+                            <page string="Phân Bổ">
+                                <field name="phan_bo_ids">
+                                    <tree string="Phân Bổ Tài Sản" editable="bottom">
+                                        <field name="ma_phan_bo" />
+                                        <field name="nhan_vien_id" />
+                                        <field name="ngay_cap_phat" />
+                                        <field name="ngay_ket_thuc" />
+                                        <field name="trang_thai" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Lịch Sử Bảo Trì">
+                                <field name="lich_su_ids">
+                                    <tree string="Lịch Sử" editable="bottom">
+                                        <field name="ma_lich_su" />
+                                        <field name="loai_hoat_dong" />
+                                        <field name="ngay_tao" />
+                                        <field name="ket_qua" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Ghi Chú">
+                                <field name="ghi_chu" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tài Sản - Search View -->
+        <record id="view_tai_san_search" model="ir.ui.view">
+            <field name="name">Tài Sản - Search</field>
+            <field name="model">tai_san</field>
+            <field name="arch" type="xml">
+                <search string="Tài Sản">
+                    <field name="ma_tai_san" />
+                    <field name="ten_tai_san" />
+                    <field name="loai_tai_san_id" />
+                    <field name="nhan_vien_hien_tai_id" />
+                    <separator />
+                    <filter string="Mới" name="new" domain="[('trang_thai', '=', 'new')]" />
+                    <filter string="Đang Sử Dụng" name="dang_su_dung" domain="[('trang_thai', '=', 'dang_su_dung')]" />
+                    <filter string="Bảo Trì" name="bao_tri" domain="[('trang_thai', '=', 'bao_tri')]" />
+                    <filter string="Hủy" name="huy" domain="[('trang_thai', '=', 'huy')]" />
+                    <separator />
+                    <group expand="0" string="Nhóm Theo">
+                        <filter string="Loại Tài Sản" name="group_by_loai" context="{'group_by': 'loai_tai_san_id'}" />
+                        <filter string="Trạng Thái" name="group_by_trang_thai" context="{'group_by': 'trang_thai'}" />
+                        <filter string="Nhân Viên" name="group_by_nhan_vien" context="{'group_by': 'nhan_vien_hien_tai_id'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Tài Sản - Action -->
+        <record id="action_tai_san" model="ir.actions.act_window">
+            <field name="name">Tài Sản</field>
+            <field name="res_model">tai_san</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_tai_san_search" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo tài sản mới
+                </p>
+            </field>
+        </record>
+
+        <!-- Tài Sản Dashboard -->
+        <record id="action_tai_san_dashboard" model="ir.actions.act_window">
+            <field name="name">Dashboard Tài Sản</field>
+            <field name="res_model">tai_san</field>
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="context">{'search_default_group_by_loai': True}</field>
+        </record>
+
+    </data>
+</odoo>

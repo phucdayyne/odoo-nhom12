@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Email Template: Xác nhận đặt phòng -->
+    <record id="email_template_dat_phong_xac_nhan" model="mail.template">
+        <field name="name">Đặt Phòng: Xác Nhận Cuộc Họp</field>
+        <field name="model_id" ref="model_dat_phong"/>
+        <field name="subject">✅ Cuộc họp "${object.tieu_de_hop}" đã được xác nhận</field>
+        <field name="email_from">${(object.company_id.email or user.email_formatted) | safe}</field>
+        <field name="email_to">${object.nhan_vien_to_chuc_id.email or (object.nhan_vien_to_chuc_id.user_id.partner_id.email if object.nhan_vien_to_chuc_id.user_id else '') | safe}</field>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f5f5;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f5f5f5; padding: 20px;">
+        <tr>
+            <td align="center">
+                <!-- Main Container -->
+                <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px 20px; text-align: center;">
+                            <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+                                📅 Xác Nhận Đặt Phòng Họp
+                            </h1>
+                        </td>
+                    </tr>
+                    
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding: 30px;">
+                            <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 20px;">
+                                Xin chào <strong>${object.nhan_vien_to_chuc_id.ho_ten_dem} ${object.nhan_vien_to_chuc_id.ten}</strong>,
+                            </p>
+                            
+                            <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 25px;">
+                                Đặt phòng họp của bạn đã được <strong style="color: #28a745;">XÁC NHẬN THÀNH CÔNG</strong>! 🎉
+                            </p>
+                            
+                            <!-- Meeting Details Box -->
+                            <div style="background-color: #f8f9fa; border-left: 4px solid #667eea; padding: 20px; margin-bottom: 25px; border-radius: 4px;">
+                                <h2 style="color: #667eea; margin-top: 0; font-size: 20px; margin-bottom: 15px;">
+                                    ${object.tieu_de_hop}
+                                </h2>
+                                
+                                <table width="100%" cellpadding="8" cellspacing="0" style="font-size: 14px;">
+                                    <tr>
+                                        <td width="40%" style="color: #666; padding: 8px 0;">
+                                            <strong>🏢 Phòng họp:</strong>
+                                        </td>
+                                        <td style="color: #333; padding: 8px 0;">
+                                            ${object.phong_hop_id.ten_phong} (Tầng ${object.phong_hop_id.tang})
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: #666; padding: 8px 0;">
+                                            <strong>📆 Ngày:</strong>
+                                        </td>
+                                        <td style="color: #333; padding: 8px 0;">
+                                            ${format_datetime(object.ngay_bat_dau, dt_format='dd/MM/yyyy')}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: #666; padding: 8px 0;">
+                                            <strong>⏰ Thời gian:</strong>
+                                        </td>
+                                        <td style="color: #333; padding: 8px 0;">
+                                            ${format_datetime(object.ngay_bat_dau, dt_format='HH:mm')} - ${format_datetime(object.ngay_ket_thuc, dt_format='HH:mm')}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: #666; padding: 8px 0;">
+                                            <strong>📋 Loại họp:</strong>
+                                        </td>
+                                        <td style="color: #333; padding: 8px 0;">
+                                            % if object.loai_hop == 'hop_binh_thuong':
+                                                Họp Bình Thường
+                                            % elif object.loai_hop == 'tap_huan':
+                                                Tập Huấn/Đào Tạo
+                                            % elif object.loai_hop == 'hop_ban':
+                                                Họp Ban/Hội Đồng
+                                            % elif object.loai_hop == 'workshop':
+                                                Workshop
+                                            % else:
+                                                Khác
+                                            % endif
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color: #666; padding: 8px 0;">
+                                            <strong>👥 Số người tham dự:</strong>
+                                        </td>
+                                        <td style="color: #333; padding: 8px 0;">
+                                            ${object.so_luong_du_kien} người (Sức chứa: ${object.phong_hop_id.suc_chua} người)
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                            <!-- Description -->
+                            % if object.mo_ta:
+                            <div style="margin-bottom: 20px;">
+                                <h3 style="color: #333; font-size: 16px; margin-bottom: 10px;">📝 Mô tả cuộc họp:</h3>
+                                <p style="color: #666; line-height: 1.6; padding: 15px; background-color: #f8f9fa; border-radius: 4px;">
+                                    ${object.mo_ta}
+                                </p>
+                            </div>
+                            % endif
+                            
+                            <!-- Special Requirements -->
+                            % if object.yeu_cau_dac_biet:
+                            <div style="margin-bottom: 20px;">
+                                <h3 style="color: #333; font-size: 16px; margin-bottom: 10px;">⚡ Yêu cầu đặc biệt:</h3>
+                                <p style="color: #666; line-height: 1.6; padding: 15px; background-color: #fff3cd; border-radius: 4px; border-left: 4px solid #ffc107;">
+                                    ${object.yeu_cau_dac_biet}
+                                </p>
+                            </div>
+                            % endif
+                            
+                            <!-- Equipment -->
+                            % if object.thiet_bi_can_su_dung:
+                            <div style="margin-bottom: 25px;">
+                                <h3 style="color: #333; font-size: 16px; margin-bottom: 10px;">🖥️ Thiết bị sử dụng:</h3>
+                                <ul style="color: #666; line-height: 1.8; margin: 0; padding-left: 20px;">
+                                    % for thiet_bi in object.thiet_bi_can_su_dung:
+                                    <li>${thiet_bi.ten_thiet_bi}</li>
+                                    % endfor
+                                </ul>
+                            </div>
+                            % endif
+                            
+                            <!-- Calendar Event Notice -->
+                            <div style="background-color: #e7f3ff; border-left: 4px solid #2196F3; padding: 15px; margin-bottom: 25px; border-radius: 4px;">
+                                <p style="margin: 0; color: #0066cc; font-size: 14px;">
+                                    📆 <strong>Lưu ý:</strong> Sự kiện đã được tự động thêm vào Calendar của bạn. 
+                                    Bạn sẽ nhận được nhắc nhở trước 15 phút!
+                                </p>
+                            </div>
+                            
+                            <!-- Action Button -->
+                            <div style="text-align: center; margin: 30px 0;">
+                                <a href="/web#id=${object.id}&amp;view_type=form&amp;model=dat_phong" 
+                                   style="display: inline-block; padding: 14px 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 16px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+                                    Xem Chi Tiết Đặt Phòng
+                                </a>
+                            </div>
+                            
+                            <!-- Attendees List -->
+                            % if object.danh_sach_tham_du_ids:
+                            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                                <h3 style="color: #333; font-size: 16px; margin-bottom: 15px;">👥 Danh sách người tham dự (${len(object.danh_sach_tham_du_ids)} người):</h3>
+                                <table width="100%" style="font-size: 14px; color: #666;">
+                                    % for nhan_vien in object.danh_sach_tham_du_ids[:10]:
+                                    <tr>
+                                        <td style="padding: 5px 0;">
+                                            • ${nhan_vien.ho_ten_dem} ${nhan_vien.ten}
+                                            % if nhan_vien.chuc_danh:
+                                            <span style="color: #999; font-size: 12px;">(${nhan_vien.chuc_danh})</span>
+                                            % endif
+                                        </td>
+                                    </tr>
+                                    % endfor
+                                    % if len(object.danh_sach_tham_du_ids) > 10:
+                                    <tr>
+                                        <td style="padding: 5px 0; color: #999; font-style: italic;">
+                                            ... và ${len(object.danh_sach_tham_du_ids) - 10} người khác
+                                        </td>
+                                    </tr>
+                                    % endif
+                                </table>
+                            </div>
+                            % endif
+                            
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #e0e0e0;">
+                            <p style="margin: 0; font-size: 12px; color: #999; line-height: 1.6;">
+                                Email này được gửi tự động từ hệ thống Quản Lý Phòng Họp<br/>
+                                Nếu có thắc mắc, vui lòng liên hệ bộ phận hành chính
+                            </p>
+                            <p style="margin: 10px 0 0 0; font-size: 12px; color: #999;">
+                                © ${datetime.now().year} - Hệ Thống Odoo ERP
+                            </p>
+                        </td>
+                    </tr>
+                    
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+        <field name="lang">${object.nhan_vien_to_chuc_id.user_id.lang}</field>
+    </record>
+    
+</odoo>

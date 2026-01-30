@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Phòng Họp -->
+        <record id="phong_hop_1" model="phong_hop">
+            <field name="ma_phong">PH001</field>
+            <field name="ten_phong">Phòng Họp A</field>
+            <field name="tang">1</field>
+            <field name="vi_tri">Tầng 1, Phía Đông</field>
+            <field name="loai_phong">hop_len</field>
+            <field name="so_cho_ngoi">20</field>
+            <field name="kich_thuoc">60</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_ban_phim_longkey">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="co_cong_suat_dien">True</field>
+            <field name="mo_ta">Phòng họp lớn, trang bị đầy đủ tiện ích</field>
+            <field name="sdt_lien_he">02-1234-5678</field>
+            <field name="email_lien_he">phong_hop_a@company.com</field>
+        </record>
+
+        <record id="phong_hop_2" model="phong_hop">
+            <field name="ma_phong">PH002</field>
+            <field name="ten_phong">Phòng Họp B</field>
+            <field name="tang">1</field>
+            <field name="vi_tri">Tầng 1, Phía Tây</field>
+            <field name="loai_phong">hop_nho</field>
+            <field name="so_cho_ngoi">10</field>
+            <field name="kich_thuoc">30</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="mo_ta">Phòng họp nhỏ, phù hợp cho họp nhóm</field>
+            <field name="sdt_lien_he">02-1234-5679</field>
+        </record>
+
+        <record id="phong_hop_3" model="phong_hop">
+            <field name="ma_phong">PH003</field>
+            <field name="ten_phong">Phòng Đào Tạo</field>
+            <field name="tang">2</field>
+            <field name="vi_tri">Tầng 2, Khu Trung Tâm</field>
+            <field name="loai_phong">dao_tao</field>
+            <field name="so_cho_ngoi">30</field>
+            <field name="kich_thuoc">90</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_ban_phim_longkey">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="mo_ta">Phòng đào tạo, trang bị hệ thống âm thanh</field>
+        </record>
+
+        <record id="phong_hop_4" model="phong_hop">
+            <field name="ma_phong">PH004</field>
+            <field name="ten_phong">Phòng Họp VIP</field>
+            <field name="tang">3</field>
+            <field name="vi_tri">Tầng 3, Khu Lãnh Đạo</field>
+            <field name="loai_phong">hop_len</field>
+            <field name="so_cho_ngoi">25</field>
+            <field name="kich_thuoc">75</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_ban_phim_longkey">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="co_cong_suat_dien">True</field>
+            <field name="mo_ta">Phòng VIP cho các cuộc họp cấp cao</field>
+            <field name="sdt_lien_he">02-1234-5680</field>
+        </record>
+
+        <record id="phong_hop_5" model="phong_hop">
+            <field name="ma_phong">PH005</field>
+            <field name="ten_phong">Phòng Sinh Hoạt</field>
+            <field name="tang">1</field>
+            <field name="vi_tri">Tầng 1, Khu Sinh Hoạt</field>
+            <field name="loai_phong">thao_luan</field>
+            <field name="so_cho_ngoi">15</field>
+            <field name="kich_thuoc">45</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="mo_ta">Phòng sinh hoạt nhân viên, sử dụng linh hoạt</field>
+        </record>
+
+        <record id="phong_hop_6" model="phong_hop">
+            <field name="ma_phong">PH006</field>
+            <field name="ten_phong">Phòng Seminar</field>
+            <field name="tang">2</field>
+            <field name="vi_tri">Tầng 2, Khu Phía Bắc</field>
+            <field name="loai_phong">dao_tao</field>
+            <field name="so_cho_ngoi">50</field>
+            <field name="kich_thuoc">150</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_ban_phim_longkey">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="co_cong_suat_dien">True</field>
+            <field name="mo_ta">Phòng seminar lớn, phù hợp sự kiện quy mô lớn</field>
+            <field name="sdt_lien_he">02-1234-5681</field>
+        </record>
+
+        <record id="phong_hop_7" model="phong_hop">
+            <field name="ma_phong">PH007</field>
+            <field name="ten_phong">Phòng Họp Thảo Luận 1</field>
+            <field name="tang">1</field>
+            <field name="vi_tri">Tầng 1, Khu Phía Nam</field>
+            <field name="loai_phong">hop_nho</field>
+            <field name="so_cho_ngoi">8</field>
+            <field name="kich_thuoc">24</field>
+            <field name="co_wifi">True</field>
+            <field name="mo_ta">Phòng thảo luận nhỏ gọn</field>
+        </record>
+
+        <record id="phong_hop_8" model="phong_hop">
+            <field name="ma_phong">PH008</field>
+            <field name="ten_phong">Phòng Họp Thảo Luận 2</field>
+            <field name="tang">2</field>
+            <field name="vi_tri">Tầng 2, Khu Phía Nam</field>
+            <field name="loai_phong">hop_nho</field>
+            <field name="so_cho_ngoi">8</field>
+            <field name="kich_thuoc">24</field>
+            <field name="co_wifi">True</field>
+            <field name="mo_ta">Phòng thảo luận nhỏ gọn</field>
+        </record>
+
+    </data>
+</odoo>

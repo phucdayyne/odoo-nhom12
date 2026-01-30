@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Lịch Sử Tài Sản - Tree View -->
+        <record id="view_lich_su_tai_san_tree" model="ir.ui.view">
+            <field name="name">Lịch Sử Tài Sản - Tree</field>
+            <field name="model">lich_su_tai_san</field>
+            <field name="arch" type="xml">
+                <tree string="Lịch Sử Tài Sản" decoration-danger="ket_qua == 'that_bai'">
+                    <field name="ma_lich_su" />
+                    <field name="tai_san_id" />
+                    <field name="loai_hoat_dong" />
+                    <field name="ngay_tao" />
+                    <field name="don_vi_thuc_hien" />
+                    <field name="ket_qua" />
+                    <field name="chi_phi" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Lịch Sử Tài Sản - Form View -->
+        <record id="view_lich_su_tai_san_form" model="ir.ui.view">
+            <field name="name">Lịch Sử Tài Sản - Form</field>
+            <field name="model">lich_su_tai_san</field>
+            <field name="arch" type="xml">
+                <form string="Lịch Sử Tài Sản">
+                    <sheet>
+                        <group>
+                            <group string="Thông Tin Cơ Bản">
+                                <field name="ma_lich_su" />
+                                <field name="tai_san_id" />
+                                <field name="ngay_tao" />
+                            </group>
+                            <group string="Hoạt Động">
+                                <field name="loai_hoat_dong" />
+                                <field name="ket_qua" />
+                                <field name="don_vi_thuc_hien" />
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Chi Phí">
+                                <field name="chi_phi" />
+                                <field name="tien_te" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Mô Tả">
+                                <field name="mo_ta" />
+                            </page>
+                            <page string="Ghi Chú">
+                                <field name="ghi_chu" />
+                            </page>
+                            <page string="Tệp Đính Kèm">
+                                <field name="tep_dinh_kem" widget="binary" />
+                                <field name="ten_tep" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Lịch Sử Tài Sản - Search View -->
+        <record id="view_lich_su_tai_san_search" model="ir.ui.view">
+            <field name="name">Lịch Sử Tài Sản - Search</field>
+            <field name="model">lich_su_tai_san</field>
+            <field name="arch" type="xml">
+                <search string="Lịch Sử Tài Sản">
+                    <field name="ma_lich_su" />
+                    <field name="tai_san_id" />
+                    <field name="don_vi_thuc_hien" />
+                    <separator />
+                    <filter string="Bảo Trì" name="bao_tri" domain="[('loai_hoat_dong', '=', 'bao_tri')]" />
+                    <filter string="Sửa Chữa" name="sua_chua" domain="[('loai_hoat_dong', '=', 'sua_chua')]" />
+                    <filter string="Nâng Cấp" name="nang_cap" domain="[('loai_hoat_dong', '=', 'nang_cap')]" />
+                    <separator />
+                    <filter string="Thành Công" name="thanh_cong" domain="[('ket_qua', '=', 'thanh_cong')]" />
+                    <filter string="Thất Bại" name="that_bai" domain="[('ket_qua', '=', 'that_bai')]" />
+                    <separator />
+                    <group expand="0" string="Nhóm Theo">
+                        <filter string="Loại Hoạt Động" name="group_by_loai" context="{'group_by': 'loai_hoat_dong'}" />
+                        <filter string="Kết Quả" name="group_by_ket_qua" context="{'group_by': 'ket_qua'}" />
+                        <filter string="Tài Sản" name="group_by_tai_san" context="{'group_by': 'tai_san_id'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Lịch Sử Tài Sản - Action -->
+        <record id="action_lich_su_tai_san" model="ir.actions.act_window">
+            <field name="name">Lịch Sử Tài Sản</field>
+            <field name="res_model">lich_su_tai_san</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_lich_su_tai_san_search" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ghi nhận lịch sử bảo trì/sửa chữa tài sản
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

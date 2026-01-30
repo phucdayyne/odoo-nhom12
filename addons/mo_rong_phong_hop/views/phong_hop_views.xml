@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Phòng Họp - Tree View -->
+        <record id="view_phong_hop_tree" model="ir.ui.view">
+            <field name="name">Phòng Họp - Tree</field>
+            <field name="model">phong_hop</field>
+            <field name="arch" type="xml">
+                <tree string="Phòng Họp" decoration-danger="trang_thai == 'khong_su_dung'" decoration-warning="trang_thai == 'dang_sua_chua'">
+                    <field name="ma_phong" />
+                    <field name="ten_phong" />
+                    <field name="loai_phong" />
+                    <field name="so_cho_ngoi" />
+                    <field name="so_lan_dat" />
+                    <field name="trang_thai" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Phòng Họp - Form View -->
+        <record id="view_phong_hop_form" model="ir.ui.view">
+            <field name="name">Phòng Họp - Form</field>
+            <field name="model">phong_hop</field>
+            <field name="arch" type="xml">
+                <form string="Phòng Họp">
+                    <header>
+                        <button name="action_view_dat_phong" string="Xem Lịch Đặt" type="object" class="btn-primary" />
+                        <field name="trang_thai" widget="statusbar" options="{'clickable': True}" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_dat_phong" string="Đặt Phòng" type="object" class="oe_stat_button" icon="fa-calendar">
+                                <field name="so_lan_dat" widget="statinfo" string="Lần Đặt" />
+                            </button>
+                            <button name="action_view_dat_phong" string="Hủy" type="object" class="oe_stat_button" icon="fa-ban">
+                                <field name="so_lan_huy" widget="statinfo" string="Lần Hủy" />
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1 class="pro-title">
+                                <field name="ten_phong" placeholder="Tên phòng họp" />
+                            </h1>
+                            <div class="pro-subtitle">
+                                <span class="pro-tag">Mã phòng: <field name="ma_phong" /></span>
+                            </div>
+                        </div>
+                        <group class="pro-section">
+                            <group string="Thông Tin Cơ Bản">
+                                <field name="loai_phong" />
+                                <field name="tang" />
+                                <field name="vi_tri" />
+                            </group>
+                            <group string="Thông Tin Vật Lý">
+                                <field name="so_cho_ngoi" />
+                                <field name="kich_thuoc" />
+                            </group>
+                        </group>
+                        <group class="pro-section">
+                            <group string="Tiện Ích">
+                                <field name="co_may_chieu" />
+                                <field name="co_ban_phim_longkey" />
+                                <field name="co_wifi" />
+                            </group>
+                            <group string="Cơ Sở Hạ Tầng">
+                                <field name="co_dieu_hoa" />
+                                <field name="co_cong_suat_dien" />
+                            </group>
+                        </group>
+                        <group class="pro-section">
+                            <group string="Liên Hệ">
+                                <field name="sdt_lien_he" />
+                                <field name="email_lien_he" />
+                            </group>
+                            <group string="Ảnh Phòng">
+                                <field name="anh_phong" widget="image" class="oe_avatar" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Mô Tả">
+                                <field name="mo_ta" />
+                                <field name="mo_ta_tien_ich" />
+                            </page>
+                            <page string="Thiết Bị">
+                                <field name="thiet_bi_phong_ids">
+                                    <tree string="Thiết Bị" editable="bottom">
+                                        <field name="ma_thiet_bi" />
+                                        <field name="ten_thiet_bi" />
+                                        <field name="loai_thiet_bi" />
+                                        <field name="trang_thai" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Ghi Chú">
+                                <field name="ghi_chu" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Phòng Họp - Search View -->
+        <record id="view_phong_hop_search" model="ir.ui.view">
+            <field name="name">Phòng Họp - Search</field>
+            <field name="model">phong_hop</field>
+            <field name="arch" type="xml">
+                <search string="Phòng Họp">
+                    <field name="ma_phong" />
+                    <field name="ten_phong" />
+                    <separator />
+                    <filter string="Hoạt Động" name="hoat_dong" domain="[('trang_thai', '=', 'hoat_dong')]" />
+                    <filter string="Đang Sửa Chữa" name="dang_sua_chua" domain="[('trang_thai', '=', 'dang_sua_chua')]" />
+                    <filter string="Không Sử Dụng" name="khong_su_dung" domain="[('trang_thai', '=', 'khong_su_dung')]" />
+                    <separator />
+                    <group expand="0" string="Nhóm Theo">
+                        <filter string="Loại Phòng" name="group_by_loai" context="{'group_by': 'loai_phong'}" />
+                        <filter string="Tầng" name="group_by_tang" context="{'group_by': 'tang'}" />
+                        <filter string="Trạng Thái" name="group_by_trang_thai" context="{'group_by': 'trang_thai'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Phòng Họp - Action -->
+        <record id="action_phong_hop" model="ir.actions.act_window">
+            <field name="name">Phòng Họp</field>
+            <field name="res_model">phong_hop</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_phong_hop_search" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo phòng họp mới
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_dat_phong_xac_nhan" model="mail.template">
+        <field name="name">Đặt Phòng: Xác Nhận</field>
+        <field name="model_id" ref="model_dat_phong"/>
+        <field name="subject">Xác nhận: ${object.tieu_de_hop}</field>
+        <field name="email_to">${object.nhan_vien_to_chuc_id.email or ''}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; color: #333;">
+    <h2 style="color: #2c5282;">Xác Nhận Đặt Phòng Họp</h2>
+    
+    <p>Xin chào <strong>${object.nhan_vien_to_chuc_id.ho_ten_dem} ${object.nhan_vien_to_chuc_id.ten}</strong>,</p>
+    
+    <p>Cuộc họp của bạn đã được xác nhận thành công.</p>
+    
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background-color: #f0f0f0;">
+            <td style="padding: 10px; font-weight: bold; width: 30%;">Tiêu đề:</td>
+            <td style="padding: 10px;">${object.tieu_de_hop}</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; font-weight: bold;">Phòng họp:</td>
+            <td style="padding: 10px;">${object.phong_hop_id.ten_phong}</td>
+        </tr>
+        <tr style="background-color: #f0f0f0;">
+            <td style="padding: 10px; font-weight: bold;">Ngày:</td>
+            <td style="padding: 10px;">${object.ngay_bat_dau.strftime('%d/%m/%Y') if object.ngay_bat_dau else ''}</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; font-weight: bold;">Thời gian:</td>
+            <td style="padding: 10px;">${object.ngay_bat_dau.strftime('%H:%M') if object.ngay_bat_dau else ''} - ${object.ngay_ket_thuc.strftime('%H:%M') if object.ngay_ket_thuc else ''}</td>
+        </tr>
+        <tr style="background-color: #f0f0f0;">
+            <td style="padding: 10px; font-weight: bold;">Số người:</td>
+            <td style="padding: 10px;">${object.so_luong_du_kien} người</td>
+        </tr>
+    </table>
+    
+    % if object.mo_ta:
+    <p><strong>Mô tả:</strong></p>
+    <p style="background-color: #f9f9f9; padding: 10px; border-left: 3px solid #2c5282;">${object.mo_ta}</p>
+    % endif
+    
+    <p style="font-size: 12px; color: #666; margin-top: 30px;">
+        Email này được gửi tự động từ hệ thống. Vui lòng không reply.
+    </p>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+</odoo>

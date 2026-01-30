@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Phân Bổ Tài Sản - Tree View -->
+        <record id="view_phan_bo_tai_san_tree" model="ir.ui.view">
+            <field name="name">Phân Bổ Tài Sản - Tree</field>
+            <field name="model">phan_bo_tai_san</field>
+            <field name="arch" type="xml">
+                <tree string="Phân Bổ Tài Sản" decoration-danger="trang_thai == 'da_hoan_tra'" decoration-warning="trang_thai == 'dang_hoan_tra'">
+                    <field name="ma_phan_bo" />
+                    <field name="tai_san_id" />
+                    <field name="nhan_vien_id" />
+                    <field name="ngay_cap_phat" />
+                    <field name="ngay_ket_thuc" />
+                    <field name="trang_thai" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Phân Bổ Tài Sản - Form View -->
+        <record id="view_phan_bo_tai_san_form" model="ir.ui.view">
+            <field name="name">Phân Bổ Tài Sản - Form</field>
+            <field name="model">phan_bo_tai_san</field>
+            <field name="arch" type="xml">
+                <form string="Phân Bổ Tài Sản">
+                    <header>
+                        <button name="action_set_dang_su_dung" string="Sử Dụng" type="object" class="btn-success" 
+                            attrs="{'invisible': [('trang_thai', '!=', 'dang_hoan_tra')]}" />
+                        <button name="action_set_dang_hoan_tra" string="Hoàn Trả" type="object" class="btn-warning" 
+                            attrs="{'invisible': [('trang_thai', '!=', 'dang_su_dung')]}" />
+                        <field name="trang_thai" widget="statusbar" options="{'clickable': True}" />
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Thông Tin Cấp Phát">
+                                <field name="ma_phan_bo" />
+                                <field name="tai_san_id" />
+                                <field name="nhan_vien_id" />
+                            </group>
+                            <group string="Thời Gian">
+                                <field name="ngay_cap_phat" />
+                                <field name="ngay_ket_thuc" />
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Lý Do">
+                                <field name="ly_do_cap_phat" />
+                                <field name="ly_do_hoan_tra" />
+                            </group>
+                            <group string="Bảo Hiểm">
+                                <field name="co_bao_hiem" />
+                                <field name="so_bao_hiem" attrs="{'invisible': [('co_bao_hiem', '=', False)]}" />
+                                <field name="ngay_het_hieu_luc" attrs="{'invisible': [('co_bao_hiem', '=', False)]}" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Ghi Chú">
+                                <field name="ghi_chu" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Phân Bổ Tài Sản - Search View -->
+        <record id="view_phan_bo_tai_san_search" model="ir.ui.view">
+            <field name="name">Phân Bổ Tài Sản - Search</field>
+            <field name="model">phan_bo_tai_san</field>
+            <field name="arch" type="xml">
+                <search string="Phân Bổ Tài Sản">
+                    <field name="ma_phan_bo" />
+                    <field name="tai_san_id" />
+                    <field name="nhan_vien_id" />
+                    <separator />
+                    <filter string="Đang Sử Dụng" name="dang_su_dung" domain="[('trang_thai', '=', 'dang_su_dung')]" />
+                    <filter string="Đã Hoàn Trả" name="da_hoan_tra" domain="[('trang_thai', '=', 'da_hoan_tra')]" />
+                    <separator />
+                    <group expand="0" string="Nhóm Theo">
+                        <filter string="Nhân Viên" name="group_by_nhan_vien" context="{'group_by': 'nhan_vien_id'}" />
+                        <filter string="Trạng Thái" name="group_by_trang_thai" context="{'group_by': 'trang_thai'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Phân Bổ Tài Sản - Action -->
+        <record id="action_phan_bo_tai_san" model="ir.actions.act_window">
+            <field name="name">Phân Bổ Tài Sản</field>
+            <field name="res_model">phan_bo_tai_san</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_phan_bo_tai_san_search" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo phân bổ tài sản mới
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Thiết Bị Phòng - Tree View -->
+        <record id="view_thiet_bi_phong_tree" model="ir.ui.view">
+            <field name="name">Thiết Bị Phòng - Tree</field>
+            <field name="model">thiet_bi_phong</field>
+            <field name="arch" type="xml">
+                <tree string="Thiết Bị Phòng" decoration-danger="trang_thai == 'hong'" decoration-warning="trang_thai == 'can_sua'">
+                    <field name="ma_thiet_bi" />
+                    <field name="ten_thiet_bi" />
+                    <field name="phong_hop_id" />
+                    <field name="loai_thiet_bi" />
+                    <field name="trang_thai" />
+                    <field name="ngay_thay_the" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Thiết Bị Phòng - Form View -->
+        <record id="view_thiet_bi_phong_form" model="ir.ui.view">
+            <field name="name">Thiết Bị Phòng - Form</field>
+            <field name="model">thiet_bi_phong</field>
+            <field name="arch" type="xml">
+                <form string="Thiết Bị Phòng">
+                    <header>
+                        <field name="trang_thai" widget="statusbar" options="{'clickable': True}" />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1 class="pro-title">
+                                <field name="ten_thiet_bi" placeholder="Tên thiết bị" />
+                            </h1>
+                            <div class="pro-subtitle">
+                                <span class="pro-tag">Mã: <field name="ma_thiet_bi" /></span>
+                            </div>
+                        </div>
+                        <group class="pro-section">
+                            <group string="Thông Tin Cơ Bản">
+                                <field name="phong_hop_id" />
+                                <field name="loai_thiet_bi" />
+                            </group>
+                            <group string="Thông Tin Sản Phẩm">
+                                <field name="hang_sx" />
+                                <field name="model" />
+                            </group>
+                        </group>
+                        <group class="pro-section">
+                            <group string="Tài Sản Liên Kết">
+                                <field name="tai_san_id" />
+                            </group>
+                            <group string="Bảo Trì / Thay Thế">
+                                <field name="ngay_thay_the" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Mô Tả">
+                                <field name="mo_ta" />
+                            </page>
+                            <page string="Ghi Chú">
+                                <field name="ghi_chu" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Thiết Bị Phòng - Search View -->
+        <record id="view_thiet_bi_phong_search" model="ir.ui.view">
+            <field name="name">Thiết Bị Phòng - Search</field>
+            <field name="model">thiet_bi_phong</field>
+            <field name="arch" type="xml">
+                <search string="Thiết Bị Phòng">
+                    <field name="ma_thiet_bi" />
+                    <field name="ten_thiet_bi" />
+                    <field name="phong_hop_id" />
+                    <separator />
+                    <filter string="Tốt" name="tot" domain="[('trang_thai', '=', 'tot')]" />
+                    <filter string="Cần Sửa" name="can_sua" domain="[('trang_thai', '=', 'can_sua')]" />
+                    <filter string="Hỏng" name="hong" domain="[('trang_thai', '=', 'hong')]" />
+                    <separator />
+                    <group expand="0" string="Nhóm Theo">
+                        <filter string="Phòng Họp" name="group_by_phong" context="{'group_by': 'phong_hop_id'}" />
+                        <filter string="Loại Thiết Bị" name="group_by_loai" context="{'group_by': 'loai_thiet_bi'}" />
+                        <filter string="Trạng Thái" name="group_by_trang_thai" context="{'group_by': 'trang_thai'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Thiết Bị Phòng - Action -->
+        <record id="action_thiet_bi_phong" model="ir.actions.act_window">
+            <field name="name">Thiết Bị Phòng</field>
+            <field name="res_model">thiet_bi_phong</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_thiet_bi_phong_search" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo thiết bị phòng mới
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

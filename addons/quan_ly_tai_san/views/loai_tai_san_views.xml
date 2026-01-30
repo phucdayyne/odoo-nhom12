@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Loại Tài Sản - Tree View -->
+        <record id="view_loai_tai_san_tree" model="ir.ui.view">
+            <field name="name">Loại Tài Sản - Tree</field>
+            <field name="model">loai_tai_san</field>
+            <field name="arch" type="xml">
+                <tree string="Loại Tài Sản">
+                    <field name="ma_loai" />
+                    <field name="ten_loai" />
+                    <field name="so_luong_tai_san" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Loại Tài Sản - Form View -->
+        <record id="view_loai_tai_san_form" model="ir.ui.view">
+            <field name="name">Loại Tài Sản - Form</field>
+            <field name="model">loai_tai_san</field>
+            <field name="arch" type="xml">
+                <form string="Loại Tài Sản">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="ma_loai" />
+                                <field name="ten_loai" />
+                            </group>
+                            <group>
+                                <field name="so_luong_tai_san" readonly="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Mô Tả">
+                                <field name="mo_ta" />
+                            </page>
+                            <page string="Tiêu Chuẩn">
+                                <field name="tieu_chuan" />
+                            </page>
+                            <page string="Ghi Chú">
+                                <field name="ghi_chu" />
+                            </page>
+                            <page string="Danh Sách Tài Sản">
+                                <field name="tai_san_ids" readonly="1">
+                                    <tree string="Tài Sản">
+                                        <field name="ma_tai_san" />
+                                        <field name="ten_tai_san" />
+                                        <field name="trang_thai" />
+                                        <field name="gia_trinh_ban_dau" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Loại Tài Sản - Search View -->
+        <record id="view_loai_tai_san_search" model="ir.ui.view">
+            <field name="name">Loại Tài Sản - Search</field>
+            <field name="model">loai_tai_san</field>
+            <field name="arch" type="xml">
+                <search string="Loại Tài Sản">
+                    <field name="ma_loai" />
+                    <field name="ten_loai" />
+                </search>
+            </field>
+        </record>
+
+        <!-- Loại Tài Sản - Action -->
+        <record id="action_loai_tai_san" model="ir.actions.act_window">
+            <field name="name">Loại Tài Sản</field>
+            <field name="res_model">loai_tai_san</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo loại tài sản mới
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_loai_tai_san_all,Loại Tài Sản - Tất Cả,model_loai_tai_san,base.group_user,1,1,1,1
+access_tai_san_all,Tài Sản - Tất Cả,model_tai_san,base.group_user,1,1,1,1
+access_phan_bo_tai_san_all,Phân Bổ Tài Sản - Tất Cả,model_phan_bo_tai_san,base.group_user,1,1,1,1
+access_lich_su_tai_san_all,Lịch Sử Tài Sản - Tất Cả,model_lich_su_tai_san,base.group_user,1,1,1,1

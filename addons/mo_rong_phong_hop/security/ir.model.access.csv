@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_phong_hop_all,Phòng Họp - Tất Cả,model_phong_hop,base.group_user,1,1,1,1
+access_thiet_bi_phong_all,Thiết Bị Phòng - Tất Cả,model_thiet_bi_phong,base.group_user,1,1,1,1
+access_dat_phong_all,Đặt Phòng - Tất Cả,model_dat_phong,base.group_user,1,1,1,1
+access_phong_hop_dashboard,Dashboard Phòng Họp,model_phong_hop_dashboard,base.group_user,1,0,0,0
+access_dat_phong_report,Báo Cáo Đặt Phòng,model_dat_phong_report,base.group_user,1,0,0,0
+access_phong_hop_kpi,KPI Phòng Họp,model_phong_hop_kpi,base.group_user,1,1,1,1
+access_ai_summarization_all,Tóm Tắt AI - Tất Cả,model_ai_summarization,base.group_user,1,1,1,1
+access_telegram_notification_all,Thông Báo Telegram - Tất Cả,model_telegram_notification,base.group_user,1,1,1,1

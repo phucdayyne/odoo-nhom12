@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_quan_ly_tai_san_root" model="ir.ui.menu">
+        <field name="name">Quản Lý Tài Sản</field>
+        <field name="web_icon">quan_ly_tai_san,static/description/icon.png</field>
+    </record>
+
+    <record id="menu_quan_ly_tai_san_dashboard" model="ir.ui.menu">
+        <field name="name">Dashboard</field>
+        <field name="parent_id" ref="menu_quan_ly_tai_san_root"/>
+        <field name="action" ref="action_tai_san_dashboard"/>
+    </record>
+
+    <record id="menu_tai_san_mgmt" model="ir.ui.menu">
+        <field name="name">Tài Sản</field>
+        <field name="parent_id" ref="menu_quan_ly_tai_san_root"/>
+    </record>
+
+    <record id="menu_tai_san_list" model="ir.ui.menu">
+        <field name="name">Danh Sách Tài Sản</field>
+        <field name="parent_id" ref="menu_tai_san_mgmt"/>
+        <field name="action" ref="action_tai_san"/>
+    </record>
+
+    <record id="menu_loai_tai_san_list" model="ir.ui.menu">
+        <field name="name">Loại Tài Sản</field>
+        <field name="parent_id" ref="menu_tai_san_mgmt"/>
+        <field name="action" ref="action_loai_tai_san"/>
+    </record>
+
+    <record id="menu_phan_bo" model="ir.ui.menu">
+        <field name="name">Phân Bổ &amp; Cấp Phát</field>
+        <field name="parent_id" ref="menu_quan_ly_tai_san_root"/>
+    </record>
+
+    <record id="menu_phan_bo_tai_san_list" model="ir.ui.menu">
+        <field name="name">Phân Bổ Tài Sản</field>
+        <field name="parent_id" ref="menu_phan_bo"/>
+        <field name="action" ref="action_phan_bo_tai_san"/>
+    </record>
+
+    <record id="menu_lich_su" model="ir.ui.menu">
+        <field name="name">Lịch Sử &amp; Bảo Trì</field>
+        <field name="parent_id" ref="menu_quan_ly_tai_san_root"/>
+    </record>
+
+    <record id="menu_lich_su_tai_san_list" model="ir.ui.menu">
+        <field name="name">Lịch Sử Tài Sản</field>
+        <field name="parent_id" ref="menu_lich_su"/>
+        <field name="action" ref="action_lich_su_tai_san"/>
+    </record>
+</odoo>

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ============================================ -->
+    <!-- KPI Dashboard View -->
+    <!-- ============================================ -->
+    
+    <record id="view_phong_hop_kpi_form" model="ir.ui.view">
+        <field name="name">phong_hop.kpi.form</field>
+        <field name="model">phong_hop.kpi</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard Phòng Họp" create="false" edit="false">
+                <sheet>
+                    <div class="oe_dashboard">
+                        <h1 style="text-align: center; color: #2c5282; margin-bottom: 30px;">
+                            📊 DASHBOARD QUẢN LÝ PHÒNG HỌP
+                        </h1>
+                        
+                        <!-- KPI Cards Row 1 -->
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="kpi-card kpi-primary">
+                                    <div class="kpi-icon">🏢</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="tong_phong"/></h3>
+                                        <p>Tổng Số Phòng</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-3 col-md-6">
+                                <div class="kpi-card kpi-success">
+                                    <div class="kpi-icon">✅</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="phong_dang_su_dung"/></h3>
+                                        <p>Đang Sử Dụng</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-3 col-md-6">
+                                <div class="kpi-card kpi-warning">
+                                    <div class="kpi-icon">⏰</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="sap_dien_ra"/></h3>
+                                        <p>Sắp Diễn Ra</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-3 col-md-6">
+                                <div class="kpi-card kpi-info">
+                                    <div class="kpi-icon">📅</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="cuoc_hop_hom_nay"/></h3>
+                                        <p>Cuộc Họp Hôm Nay</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- KPI Cards Row 2 -->
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="kpi-card kpi-secondary">
+                                    <div class="kpi-icon">📆</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="cuoc_hop_tuan_nay"/></h3>
+                                        <p>Cuộc Họp Tuần Này</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6">
+                                <div class="kpi-card kpi-primary">
+                                    <div class="kpi-icon">📊</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="cuoc_hop_thang_nay"/></h3>
+                                        <p>Cuộc Họp Tháng Này</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6">
+                                <div class="kpi-card kpi-success">
+                                    <div class="kpi-icon">📈</div>
+                                    <div class="kpi-content">
+                                        <h3><field name="ty_le_su_dung_trung_binh" widget="percentage"/></h3>
+                                        <p>Tỷ Lệ Sử Dụng TB</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Charts Section -->
+                        <div class="row" style="margin-top: 40px;">
+                            <div class="col-lg-12">
+                                <h2 style="color: #2c5282; margin-bottom: 20px;">📈 Biểu Đồ Thống Kê</h2>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action for KPI Dashboard -->
+    <record id="action_phong_hop_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Tổng Quan</field>
+        <field name="res_model">phong_hop.kpi</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+    
+    
+    <!-- ============================================ -->
+    <!-- Report Views - Pivot & Graph -->
+    <!-- ============================================ -->
+    
+    <!-- Pivot View for Booking Report -->
+    <record id="view_dat_phong_report_pivot" model="ir.ui.view">
+        <field name="name">dat_phong.report.pivot</field>
+        <field name="model">dat_phong.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Báo Cáo Đặt Phòng">
+                <field name="phong_hop_id" type="row"/>
+                <field name="loai_hop" type="col"/>
+                <field name="thoi_luong" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <!-- Graph View - Bar Chart by Month -->
+    <record id="view_dat_phong_report_graph_bar" model="ir.ui.view">
+        <field name="name">dat_phong.report.graph.bar</field>
+        <field name="model">dat_phong.report</field>
+        <field name="arch" type="xml">
+            <graph string="Số Cuộc Họp Theo Tháng" type="bar" stacked="True">
+                <field name="thang" type="row"/>
+                <field name="loai_hop" type="col"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Graph View - Pie Chart by Room -->
+    <record id="view_dat_phong_report_graph_pie" model="ir.ui.view">
+        <field name="name">dat_phong.report.graph.pie</field>
+        <field name="model">dat_phong.report</field>
+        <field name="arch" type="xml">
+            <graph string="Tỷ Lệ Sử Dụng Theo Phòng" type="pie">
+                <field name="phong_hop_id"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Graph View - Line Chart by Time -->
+    <record id="view_dat_phong_report_graph_line" model="ir.ui.view">
+        <field name="name">dat_phong.report.graph.line</field>
+        <field name="model">dat_phong.report</field>
+        <field name="arch" type="xml">
+            <graph string="Xu Hướng Đặt Phòng" type="line">
+                <field name="thang" type="row"/>
+                <field name="nam" type="col"/>
+                <field name="thoi_luong" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Tree View for Report -->
+    <record id="view_dat_phong_report_tree" model="ir.ui.view">
+        <field name="name">dat_phong.report.tree</field>
+        <field name="model">dat_phong.report</field>
+        <field name="arch" type="xml">
+            <tree string="Báo Cáo Đặt Phòng" create="false" edit="false" delete="false">
+                <field name="ma_dat_phong"/>
+                <field name="tieu_de_hop"/>
+                <field name="phong_hop_id"/>
+                <field name="nhan_vien_to_chuc_id"/>
+                <field name="ngay_bat_dau"/>
+                <field name="ngay_ket_thuc"/>
+                <field name="thoi_luong" widget="float_time"/>
+                <field name="so_luong_du_kien"/>
+                <field name="loai_hop"/>
+                <field name="trang_thai" widget="badge" 
+                       decoration-success="trang_thai == 'hoan_thanh'"
+                       decoration-info="trang_thai == 'da_xac_nhan'"
+                       decoration-warning="trang_thai == 'dang_dien_ra'"
+                       decoration-danger="trang_thai == 'huy'"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Search View for Report -->
+    <record id="view_dat_phong_report_search" model="ir.ui.view">
+        <field name="name">dat_phong.report.search</field>
+        <field name="model">dat_phong.report</field>
+        <field name="arch" type="xml">
+            <search string="Tìm Kiếm Báo Cáo">
+                <field name="tieu_de_hop"/>
+                <field name="phong_hop_id"/>
+                <field name="nhan_vien_to_chuc_id"/>
+                
+                <filter name="filter_today" string="Hôm Nay"
+                        domain="[('ngay_bat_dau', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')),
+                                 ('ngay_bat_dau', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                <filter name="filter_this_week" string="Tuần Này"
+                        domain="[('ngay_bat_dau', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="filter_this_month" string="Tháng Này"
+                        domain="[('thang', '=', context_today().month), ('nam', '=', context_today().year)]"/>
+                
+                <separator/>
+                
+                <filter name="group_phong" string="Phòng Họp" context="{'group_by':'phong_hop_id'}"/>
+                <filter name="group_loai" string="Loại Họp" context="{'group_by':'loai_hop'}"/>
+                <filter name="group_trang_thai" string="Trạng Thái" context="{'group_by':'trang_thai'}"/>
+                <filter name="group_thang" string="Tháng" context="{'group_by':'thang'}"/>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action for Report -->
+    <record id="action_dat_phong_report" model="ir.actions.act_window">
+        <field name="name">Báo Cáo Đặt Phòng</field>
+        <field name="res_model">dat_phong.report</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="search_view_id" ref="view_dat_phong_report_search"/>
+        <field name="context">{'search_default_filter_this_month': 1}</field>
+    </record>
+    
+    
+    <!-- ============================================ -->
+    <!-- Dashboard Statistics View -->
+    <!-- ============================================ -->
+    
+    <record id="view_phong_hop_dashboard_tree" model="ir.ui.view">
+        <field name="name">phong_hop.dashboard.tree</field>
+        <field name="model">phong_hop.dashboard</field>
+        <field name="arch" type="xml">
+            <tree string="Thống Kê Phòng Họp" create="false" edit="false" delete="false">
+                <field name="phong_hop_id"/>
+                <field name="tong_cuoc_hop"/>
+                <field name="thoi_gian_su_dung" widget="float_time"/>
+                <field name="ty_le_su_dung" widget="percentage"/>
+                <field name="so_nguoi_trung_binh"/>
+                <field name="thang"/>
+                <field name="nam"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_phong_hop_dashboard_graph" model="ir.ui.view">
+        <field name="name">phong_hop.dashboard.graph</field>
+        <field name="model">phong_hop.dashboard</field>
+        <field name="arch" type="xml">
+            <graph string="Thống Kê Sử Dụng Phòng" type="bar">
+                <field name="phong_hop_id" type="row"/>
+                <field name="tong_cuoc_hop" type="measure"/>
+                <field name="thoi_gian_su_dung" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="action_phong_hop_dashboard_stats" model="ir.actions.act_window">
+        <field name="name">Thống Kê Chi Tiết</field>
+        <field name="res_model">phong_hop.dashboard</field>
+        <field name="view_mode">tree,graph,pivot</field>
+    </record>
+    
+    
+    <!-- ============================================ -->
+    <!-- Menu Items -->
+    <!-- ============================================ -->
+    
+    <menuitem id="menu_phong_hop_bao_cao_root"
+              name="Báo Cáo &amp; Thống Kê"
+              parent="menu_phong_hop_root"
+              sequence="50"/>
+    
+    <menuitem id="menu_phong_hop_dashboard"
+              name="📊 Dashboard Tổng Quan"
+              parent="menu_phong_hop_bao_cao_root"
+              action="action_phong_hop_dashboard"
+              sequence="10"/>
+    
+    <menuitem id="menu_dat_phong_report"
+              name="📈 Báo Cáo Đặt Phòng"
+              parent="menu_phong_hop_bao_cao_root"
+              action="action_dat_phong_report"
+              sequence="20"/>
+    
+    <menuitem id="menu_phong_hop_stats"
+              name="📊 Thống Kê Chi Tiết"
+              parent="menu_phong_hop_bao_cao_root"
+              action="action_phong_hop_dashboard_stats"
+              sequence="30"/>
+
+</odoo>
