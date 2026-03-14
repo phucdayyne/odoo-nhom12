@@ -12,7 +12,7 @@ class TaiSan(models.Model):
     _order = 'ngay_tao desc'
 
     # Thông tin cơ bản
-    ma_tai_san = fields.Char('Mã Tài Sản', required=True, unique=True, index=True)
+    ma_tai_san = fields.Char('Mã Tài Sản', required=True, index=True)
     ten_tai_san = fields.Char('Tên Tài Sản', required=True)
     loai_tai_san_id = fields.Many2one('loai_tai_san', 'Loại Tài Sản', required=True, ondelete='restrict')
     mo_ta = fields.Text('Mô Tả Chi Tiết')
@@ -25,6 +25,10 @@ class TaiSan(models.Model):
         ('usd', 'USD (Đô La Mỹ)'),
         ('eur', 'EUR (Euro)'),
     ], 'Tiền Tệ', default='vnd')
+
+    # Phân loại mở rộng
+    is_phong_hop = fields.Boolean('Là Phòng Họp', default=False)
+    suc_chua = fields.Integer('Sức Chứa (Người)', default=0)
 
     # Thông tin vật lý
     kich_thuoc = fields.Char('Kích Thước')
@@ -51,7 +55,7 @@ class TaiSan(models.Model):
 
     # Quan hệ
     phan_bo_ids = fields.One2many('phan_bo_tai_san', 'tai_san_id', 'Lịch Sử Phân Bổ')
-    nhan_vien_hien_tai_id = fields.Many2one('nhan_vien', 'Nhân Viên Hiện Tại', compute='_compute_nhan_vien_hien_tai', store=True)
+    nhan_vien_hien_tai_id = fields.Many2one('hr.employee', 'Nhân Viên Hiện Tại', compute='_compute_nhan_vien_hien_tai', store=True)
     lich_su_ids = fields.One2many('lich_su_tai_san', 'tai_san_id', 'Lịch Sử Sử Dụng')
 
     # Ghi chú

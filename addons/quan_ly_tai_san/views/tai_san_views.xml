@@ -10,6 +10,7 @@
                     <field name="ma_tai_san" />
                     <field name="ten_tai_san" />
                     <field name="loai_tai_san_id" />
+                    <field name="is_phong_hop" />
                     <field name="nhan_vien_hien_tai_id" />
                     <field name="trang_thai" />
                     <field name="gia_trinh_ban_dau" />
@@ -49,6 +50,8 @@
                                 <field name="loai_tai_san_id" />
                                 <field name="hang_sx" />
                                 <field name="model" />
+                                <field name="is_phong_hop" widget="boolean_toggle" />
+                                <field name="suc_chua" attrs="{'invisible': [('is_phong_hop', '=', False)]}" />
                             </group>
                             <group string="Nhân Viên">
                                 <field name="nhan_vien_hien_tai_id" readonly="1" />
@@ -124,6 +127,8 @@
                     <field name="ten_tai_san" />
                     <field name="loai_tai_san_id" />
                     <field name="nhan_vien_hien_tai_id" />
+                    <separator />
+                    <filter string="Là Phòng Họp" name="is_phong_hop" domain="[('is_phong_hop', '=', True)]" />
                     <separator />
                     <filter string="Mới" name="new" domain="[('trang_thai', '=', 'new')]" />
                     <filter string="Đang Sử Dụng" name="dang_su_dung" domain="[('trang_thai', '=', 'dang_su_dung')]" />

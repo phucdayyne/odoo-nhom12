@@ -1,155 +1,77 @@
----
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![GitLab](https://img.shields.io/badge/gitlab-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white)
-![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+# Hệ thống Quản lý Tài sản & Đặt Phòng Họp (Odoo 15) - Nhóm 12
 
-![Python](https://img.shields.io/badge/python-v3.8+-blue.svg)
-[![security: bandit](https://img.shields.io/badge/security-bandit-yellow.svg)](https://github.com/PyCQA/bandit)
+Dự án này là kết quả của Đồ án (Mức 1 - Giai đoạn 1 & 2), tập trung tối giản hóa và quản lý tập trung thông qua nền tảng Odoo ERP. Dự án bao gồm 2 phân hệ (module) chính:
 
+1. **`quan_ly_tai_san`** (Quản lý Tài Sản)
+2. **`mo_rong_phong_hop`** (Mở Rộng Phòng Họp & Đặt lịch)
 
-# 1. Giới Thiệu Hệ Thông
-Trong quá trình vận hành, doanh nghiệp thường gặp khó khăn trong việc quản lý tài sản và phòng họp do dữ liệu phân tán, đặt lịch thủ công và thiếu công cụ theo dõi tập trung. Điều này dẫn đến trùng lịch, thất thoát tài sản và giảm hiệu quả sử dụng nguồn lực.
-Dự án Module Quản lý Tài sản & Quản lý Phòng họp được xây dựng nhằm số hóa và tự động hóa các quy trình quản lý, giúp doanh nghiệp sử dụng tài nguyên hiệu quả và minh bạch hơn.
-
-**Các tính năng chính:**
-
-*Quản lý tài sản: danh sách tài sản, gán tài sản, theo dõi tình trạng và bảo trì
-*Quản lý phòng họp: quản lý phòng, đặt phòng, kiểm soát trùng lịch, gắn tài sản cho phòng
-*Báo cáo & thống kê: hỗ trợ theo dõi và ra quyết định
-
-**Ứng dụng công nghệ mới**
-AI/LLM: trợ lý ảo hướng dẫn quy trình, tóm tắt nội dung họp, OCR hóa đơn/chứng từ
-External API: đồng bộ Google Calendar, gửi thông báo qua Zalo/Telegram/Email
-
-
-# 2. Các Module Chính
-
-## 2.1. Module Quản lý Nhân sự 
-Quản lý tập trung thông tin nhân sự, hỗ trợ phân quyền và liên kết dữ liệu với các module khác (tài sản, phòng họp).
-
-**Các tính năng chính:**
-*   **Quản lý cơ cấu tổ chức:**
-    *   **Quản lý Phòng ban 
-    *   **Quản lý Chức vụ 
-*   **Hồ sơ nhân viên 
-*   **Quản lý hồ sơ năng lực:**
-    *   **Chứng chỉ & Bằng cấp 
-    *   **Lịch sử công tác 
-*   **Quản lý chấm công & tiền lương:**
-    *   **Chấm công 
-    *   **Vi phạm chấm công
-    *   **Tăng ca 
-    *   **Bảng lương 
-*   **Tracking
-## 2.2. Module Quản lý Tài sản 
-Module tập trung vào việc giám sát, định giá và tối ưu hóa hiệu suất sử dụng tài sản của doanh nghiệp.
-
-**Các tính năng chính:**
-*   **Quản lý danh mục
-*   **Quản lý tài sản 
-*   **Vận hành & Khai thác:**
-    *   **Phân bổ 
-    *   **Mượn & Trả
-    *   **Luân chuyển
-*   **Tài chính & Kế toán:**
-    *   **Khấu hao 
-    *   **Kiểm kê
-    *   **Thanh lý 
-*   **Bảo trì & Mua sắm:**
-    *   **Bảo trì
-    *   **Mua sắm 
-*   **Báo cáo 
-**Hình ảnh minh họa:**
-![Dashboard](./images/overview.png)
-*(Giao diện tổng quan)*
-
-## 2.3.Module Quản lý Phòng họp
-Giải pháp tối ưu hóa việc sử dụng không gian chung, tích hợp chặt chẽ với quản lý tài sản.
-
-**Các tính năng chính:**
-*   **Quản lý danh sách phòng họp:** Thông tin chi tiết về sức chứa, trang thiết bị đi kèm.
-*   **Đặt phòng :**
-    *   Quy trình phê duyệt chặt chẽ: **Nháp -> Chờ duyệt -> Đã duyệt / Từ chối**.
-    *   Tự động phát hiện xung đột lịch họp.
-*   **Dịch vụ đi kèm:** Đặt kèm các dịch vụ (Teabreak, thiết bị hỗ trợ) ngay trên đơn đặt phòng.
-*   **Tích hợp Tài sản:**
-    *   Coi phòng họp là một loại "Tài sản dùng chung".
-    *   Đồng bộ trạng thái maintenance (bảo trì) của phòng với khả năng đặt phòng.
-*   **Bảng tin :** Thông báo nội bộ liên quan đến sử dụng phòng họp.
+Hệ thống đã được tối ưu:
+- **Ngôn ngữ**: Giao diện và thông báo 100% bằng tiếng Việt.
+- **Kiến trúc**: Loại bỏ các model tự chế dư thừa, tích hợp trực tiếp vào nhân của Odoo (`hr.employee` và `calendar.event`).
+- **Dữ liệu**: Nạp sẵn Demo Data phong phú cho mọi chức năng nhằm mục đích báo cáo dễ dàng nhất.
 
 ---
 
-# 3. Hướng dẫn Cài đặt & Triển khai
+## 🚀 Hướng Dẫn Cài Đặt và Chạy Hệ Thống
 
-## 3.1. Yêu cầu hệ thống 
-*   **Hệ điều hành:** Ubuntu 20.04/22.04 (Khuyến nghị) hoặc các bản phân phối Linux tương đương.
-*   **Python:** v3.8 trở lên.
-*   **Database:** PostgreSQL 12+.
+Dự án này được thiết lập để chạy Odoo trực tiếp trên máy của bạn thông qua Script Python cung cấp sẵn (odoo-bin.py), không cần cài đặt qua Docker phức tạp.
 
-## 3.2. Cài đặt chi tiết
+### Yêu Cầu Cấu Hình
+- Môi trường: Máy tính đã cài đặt Python 3.7+ và PostgreSQL (đã tạo sẵn thông tin User và Pass phù hợp với file cấu hình).
+- Đảm bảo môi trường ảo (Virtual Environment) đã cài đặt đủ thư viện qua `requirements.txt`.
 
-### Bước 1: Clone dự án
-Tải mã nguồn về máy local:
-```bash
-git clone https://github.com/anhuyn/TTDN-16-02-N6.git
-cd TTDN-15-04-N6
-# Checkout branch nếu cần
-# git checkout <branch_name>
-```
-
-### Bước 2: Cài đặt thư viện hệ thống
-Cài đặt các gói phụ thuộc cần thiết cho Odoo và thư viện Python:
-```bash
-sudo apt-get update
-sudo apt-get install -y libxml2-dev libxslt-dev libldap2-dev libsasl2-dev libssl-dev \
-    python3.10-distutils python3.10-dev build-essential libffi-dev zlib1g-dev \
-    python3.10-venv libpq-dev docker-compose
-```
-
-### Bước 3: Thiết lập môi trường ảo (Virtual Environment)
-Khuyến nghị sử dụng `venv` để cô lập môi trường chạy:
-```bash
-# Tạo môi trường ảo
-python3.10 -m venv ./venv
-
-# Kích hoạt môi trường
-source venv/bin/activate
-
-# Cài đặt các thư viện Python
-pip3 install -r requirements.txt
-```
-
-### Bước 4: Khởi tạo Database (PostgreSQL)
-Sử dụng Docker để khởi tạo container PostgreSQL nhanh chóng:
-```bash
-# Khởi chạy container database ở chế độ background
-sudo docker-compose up -d
-```
-*Lưu ý: Kiểm tra file `docker-compose.yml` để đảm bảo cổng 5434 chưa được sử dụng.*
-
-### Bước 5: Cấu hình Odoo
-Tạo file cấu hình `odoo.conf` tại thư mục gốc của dự án:
-
-```ini
-[options]
-addons_path = addons
-db_host = localhost
-db_password = odoo
-db_user = odoo
-db_port = 5434
-xmlrpc_port = 8069
-```
-
-### Bước 6: Khởi chạy hệ thống
-Kích hoạt hệ thống và cập nhật danh sách module:
+### Bước 1: Khởi động Odoo Server bằng Terminal
+Mở ứng dụng Command Prompt (CMD) hoặc PowerShell, di chuyển tới thư mục chứa Project trên máy của bạn (`e:\hoinhapdoanhnghiep\nhom12`) và chạy lệnh sau để khởi động Odoo:
 
 ```bash
-python3 odoo-bin.py -c odoo.conf -u all
+python odoo-bin.py -p 8070
 ```
+*Lưu ý: Lệnh này sẽ tham chiếu khởi chạy Odoo Server ở cổng 8070. Bạn có thể truyền file cấu hình `odoo-clean.conf` hoặc `odoo-fresh.conf` thông qua tham số `-c`.*
 
-**Truy cập hệ thống:**
-*   Mở trình duyệt và truy cập: `http://localhost:8069/`
-*   Đăng nhập với tài khoản quản trị viên mặc định (nếu có) hoặc tạo cơ sở dữ liệu mới.
+### Bước 2: Đăng nhập Odoo và Tạo Database Mới
+1. Khi terminal báo Odoo Server đang chạy, mở trình duyệt web và truy cập vào: [http://localhost:8070](http://localhost:8070)
+2. Hệ thống sẽ hiển thị màn hình tạo Database (Database Creation).
+    - **Database Name**: Tùy chọn (Ví dụ: `odoo_do_an_k17`)
+    - **Email / Password**: Tạo tài khoản Quản trị viên (Ví dụ: `admin` / `admin`)
+    - **Phone**: Bỏ trống.
+    - **Language**: **Tiếng Việt (Vietnamese)** (Quan trọng: Chọn Tiếng Việt để đồng bộ toàn bộ ngôn ngữ hệ thống).
+    - **Country**: Vietnam
+    - **Demo data**: LƯU Ý, mặc dù chúng ta có Demo data riêng, bạn CÓ THỂ tích hoặc không tích tùy nhu cầu, nhưng dữ liệu mẫu của module sẽ luôn tự động được nạp khi cài đặt.
+3. Nhấn **Create database**. Odoo sẽ mất 1 phút để tạo.
+
+### Bước 4: Cài Đặt (Install) Các Modules
+1. Khi đã vào trong màn hình chính Odoo, vào mục **Settings (Thiết lập)** -> Kích hoạt **Developer Mode (Chế độ phát triển)** (thường ở cuối trang thiết lập).
+2. Vào ứng dụng **Apps (Ứng dụng)**.
+3. Nhấn chọn **Update Apps List (Cập nhật danh sách ứng dụng)** trên thanh Menu và xác nhận.
+4. Xóa bộ lọc `Apps` mặc định ở thanh tìm kiếm thay vào đó gõ tìm: `quan_ly_tai_san` và `mo_rong_phong_hop`.
+5. Nhấn nút **Install (Cài đặt)**, ưu tiên cài đặt module **Quản lý Tài Sản** trước, sau đó là **Mở Rộng Phòng Họp** (hệ thống sẽ tự nhận diện dependency và cài tự động).
+6. Quá trình hoàn tất, các icon "Quản lý Tài sản" và "Lịch trình" (Calendar) sẽ hiện trên trang chủ cùng giao diện 100% tiếng Việt của chúng ta.
 
 ---
-© 2024 Nhóm TTDN-16-02-N6. All rights reserved.
+
+## 🌟 Chức Năng Nổi Bật Kể Trong Báo Cáo
+
+Dữ liệu để trình chiếu đã được tích hợp sẵn (Demo Data), khi cài module thành công bạn sẽ lập tức thấy những chức năng sau hoạt động:
+
+### 1. Quản Lý Tài Sản & Thiết Bị (Phân hệ Tài Sản)
+- Danh mục toàn bộ tài sản được khai báo (Ví dụ: Máy chiếu Laser, Hệ thống loa, hay chính là các Căn phòng họp VIP).
+- Trường **"Là Phòng Họp" (is_phong_hop)** được tích phân loại sẵn, đi kèm thống kê **Sức Chứa**.
+
+### 2. Đặt Lịch Phòng Họp (Phân hệ Calendar / Mở Rộng Phòng Họp)
+- **Tích hợp Core Odoo**: Việc đặt phòng được gắn thẳng vào ứng dụng Calendar của Odoo, giúp lập lịch họp trực quan trên lưới Calendar.
+- **Validation Thông Minh**: Nếu bạn tạo cuộc họp trùng giờ Phòng đã bận, hoặc vượt quá Sức Chứa khai báo ở module Tài Sản, hệ thống sẽ chèn ràng buộc và báo lỗi tiếng Việt nổi bật trên màn hình.
+- **Dịch Vụ Đi Kèm**: Chức năng gọi Teabreak, Hỗ trợ IT nội bộ ngay trong lúc book lịch. Tính năng này được mở rộng theo yêu cầu GĐ 2.
+
+### 3. Tích hợp Công Nghệ Cao (AI & Telegram)
+- Hệ thống hỗ trợ Tóm Tắt Cuộc Họp bằng AI ngay trên module, nhận dữ liệu lịch họp và tự sinh văn bản tóm tắt nhanh chóng.
+- Hệ thống Gắn thông báo về Telegram để gửi thông tin cho Nhân viên (đã thiết lập liên kết model Nhắn Tin với Employee Core chuẩn của Odoo).
+
+---
+
+## 🛠 Nếu gặp lỗi hoặc hệ thống bị Crash?
+Đây là một dự án can thiệp thẳng vào hệ CSDL Odoo. Nếu bạn vô tình test hỏng Database cũ:
+1. Đừng mất công gỡ cài đặt. Hãy ra màn hình quản lý DB (`http://localhost:8070/web/database/manager`).
+2. Xóa DB cũ đi.
+3. Tạo 1 DB mới tinh và cài đặt lại Module theo Bước 4. Lỗi sẽ 100% được khắc phục do chúng ta đã có code Python chuẩn.
+
+Chúc nhóm thành công với Đồ án môn học!

@@ -14,7 +14,7 @@
                     </header>
                     <sheet>
                         <group>
-                            <field name="dat_phong_id" attrs="{'readonly': True}"/>
+                            <field name="event_id" attrs="{'readonly': True}"/>
                             <field name="ai_provider" attrs="{'readonly': True}"/>
                             <field name="thoi_gian_xu_ly" attrs="{'readonly': True}"/>
                         </group>
@@ -39,7 +39,7 @@
             <field name="model">ai.summarization</field>
             <field name="arch" type="xml">
                 <tree string="Tóm Tắt AI">
-                    <field name="dat_phong_id"/>
+                    <field name="event_id"/>
                     <field name="ai_provider"/>
                     <field name="trang_thai" decoration-success="trang_thai=='hoan_thanh'" decoration-warning="trang_thai=='dang_xu_ly'" decoration-danger="trang_thai=='loi'"/>
                     <field name="create_date"/>
@@ -70,7 +70,7 @@
                     </header>
                     <sheet>
                         <group>
-                            <field name="dat_phong_id" attrs="{'readonly': True}"/>
+                            <field name="event_id" attrs="{'readonly': True}"/>
                             <field name="nhan_vien_id" attrs="{'readonly': True}"/>
                             <field name="loai_thong_bao" attrs="{'readonly': True}"/>
                             <field name="thoi_gian_gui" attrs="{'readonly': True}"/>
@@ -112,20 +112,20 @@
             </field>
         </record>
 
-        <!-- Add AI Integration tab to Dat Phong Form -->
+        <!-- Add AI Integration tab to Calendar Event Form -->
         <record id="dat_phong_form_inherit_ai" model="ir.ui.view">
-            <field name="name">dat_phong.form.inherit.ai</field>
-            <field name="model">dat_phong</field>
-            <field name="inherit_id" ref="view_dat_phong_form"/>
+            <field name="name">calendar.event.form.inherit.ai</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
             <field name="arch" type="xml">
                 <xpath expr="//notebook" position="inside">
-                    <page string="AI and Notifications" name="ai_integration">
+                    <page string="AI &amp; Thông Báo" name="ai_integration">
                         <group>
-                            <group string="Summarization">
-                                <button name="action_create_ai_summarization" type="object" string="Create AI Summary" class="btn-primary"/>
+                            <group string="Tóm Tắt Cuộc Họp">
+                                <button name="action_create_ai_summarization" type="object" string="Tạo Bản Tóm Tắt AI" class="btn-primary"/>
                             </group>
-                            <group string="Telegram">
-                                <button name="action_send_telegram_reminder" type="object" string="Send Telegram Reminder" class="btn-info"/>
+                            <group string="Nhắc Nhở Telegram">
+                                <button name="action_send_telegram_reminder" type="object" string="Gửi Nhắc Nhở Tham Gia" class="btn-info"/>
                             </group>
                         </group>
                     </page>
@@ -133,13 +133,13 @@
             </field>
         </record>
 
-        <!-- Add Telegram Chat ID field to Nhan Vien Form -->
+        <!-- Add Telegram Chat ID field to HR Employee Form -->
         <record id="nhan_vien_form_inherit_telegram" model="ir.ui.view">
-            <field name="name">nhan_vien.form.inherit.telegram</field>
-            <field name="model">nhan_vien</field>
-            <field name="inherit_id" ref="nhan_su.view_nhan_vien_form"/>
+            <field name="name">hr.employee.form.inherit.telegram</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='email']" position="after">
+                <xpath expr="//field[@name='work_email']" position="after">
                     <field name="telegram_chat_id" placeholder="VD: 123456789" help="Lấy từ telegram bot @userinfobot"/>
                 </xpath>
             </field>

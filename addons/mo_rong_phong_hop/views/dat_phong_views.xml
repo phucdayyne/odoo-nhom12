@@ -57,7 +57,7 @@
                                 <field name="loai_hop" />
                                 <field name="so_luong_du_kien" readonly="1" />
                             </group>
-                            <group string="Phòng & Trạng Thái">
+                            <group string="Phòng &amp; Trạng Thái">
                                 <field name="trang_thai" readonly="1" />
                             </group>
                         </group>

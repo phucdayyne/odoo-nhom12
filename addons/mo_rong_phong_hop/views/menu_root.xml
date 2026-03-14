@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu - Load first so other files can reference it -->
+    <record id="menu_phong_hop_root" model="ir.ui.menu">
+        <field name="name">Quản Lý Phòng Họp</field>
+        <field name="parent_id" ref="hr.menu_hr_root"/>
+        <field name="web_icon">mo_rong_phong_phop,static/description/icon.png</field>
+    </record>
+</odoo>

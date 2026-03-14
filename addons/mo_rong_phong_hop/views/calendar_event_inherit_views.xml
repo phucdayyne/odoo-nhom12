@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit Form View -->
+        <record id="view_calendar_event_form_inherit_phong_hop" model="ir.ui.view">
+            <field name="name">calendar.event.form.inherit.phong_hop</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+            <field name="arch" type="xml">
+                <!-- Thêm trường phòng họp và sức chứa -->
+                <xpath expr="//field[@name='location']" position="after">
+                    <field name="phong_hop_id" options="{'no_create': True}"/>
+                    <field name="so_nguoi_du_hop" attrs="{'invisible': [('phong_hop_id', '=', False)]}"/>
+                    <field name="nguoi_dat_id" />
+                </xpath>
+                
+                <!-- Thêm tab Dịch vụ đi kèm -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="Dịch Vụ Đi Kèm（Teabreak）" name="booking_services">
+                        <field name="service_ids">
+                            <tree>
+                                <field name="name"/>
+                                <field name="price"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Search View: Bộ lọc Phòng họp -->
+        <record id="view_calendar_event_search_inherit_phong_hop" model="ir.ui.view">
+            <field name="name">calendar.event.search.inherit.phong_hop</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='mymeetings']" position="after">
+                    <filter string="Cuộc họp tại phòng họp" name="has_room" domain="[('phong_hop_id', '!=', False)]"/>
+                </xpath>
+                <xpath expr="//group" position="inside">
+                    <filter string="Phòng Họp" name="group_by_phong_hop" context="{'group_by': 'phong_hop_id'}"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Action chuyển trực tiếp đến Lịch (với bộ lọc) -->
+        <record id="action_dat_phong_calendar" model="ir.actions.act_window">
+            <field name="name">Lịch Đặt Phòng</field>
+            <field name="res_model">calendar.event</field>
+            <field name="view_mode">calendar,tree,form</field>
+            <field name="context">{'search_default_has_room': 1}</field>
+        </record>
+    </data>
+</odoo>

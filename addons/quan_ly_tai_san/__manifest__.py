@@ -23,7 +23,7 @@
     'version': '15.0.1.0.0',
 
     # Module dependencies
-    'depends': ['base', 'nhan_su', 'mail'],
+    'depends': ['base', 'hr', 'mail'],
 
     # Data files
     'data': [

@@ -1,808 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data>
-        <!-- Demo Nhân Viên Tổ Chức - 20 Nhân Viên -->
-        <record id="demo_nhan_vien_to_chuc" model="nhan_vien">
-            <field name="ma_dinh_danh">NV001</field>
-            <field name="ho_ten_dem">Nguyễn Văn</field>
-            <field name="ten">A</field>
+    <data noupdate="1">
+        <!-- 1. Dữ liệu mẫu (hr.employee) cho Module Phòng Họp -->
+        <record id="demo_employee_admin_meeting" model="hr.employee">
+            <field name="name">Nguyễn Quản Trị</field>
+            <field name="work_email">admin.meeting@example.com</field>
+            <field name="job_title">Quản trị Hệ thống</field>
+            <field name="telegram_chat_id">123456789</field>
+        </record>
+        <record id="demo_employee_user_meeting" model="hr.employee">
+            <field name="name">Trần Nhân Viên</field>
+            <field name="work_email">user.meeting@example.com</field>
+            <field name="job_title">Nhân viên Phòng Kinh Doanh</field>
+            <field name="telegram_chat_id">987654321</field>
         </record>
 
-        <record id="demo_nhan_vien_02" model="nhan_vien">
-            <field name="ma_dinh_danh">NV002</field>
-            <field name="ho_ten_dem">Trần Thị</field>
-            <field name="ten">B</field>
+        <!-- 2. Dữ liệu mẫu Tài sản (Phòng họp) -->
+        <record id="demo_tai_san_phong_hop_vip" model="tai_san">
+            <field name="ma_tai_san">PH-VIP-01</field>
+            <field name="ten_tai_san">Phòng Họp VIP (Tầng 3)</field>
+            <field name="is_phong_hop">True</field>
+            <field name="suc_chua">20</field>
+            <field name="ngay_mua">2026-01-01</field>
+            <field name="gia_tri">500000000</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+        <record id="demo_tai_san_phong_hop_thuong" model="tai_san">
+            <field name="ma_tai_san">PH-TH-01</field>
+            <field name="ten_tai_san">Phòng Họp Nhỏ (Tầng 2)</field>
+            <field name="is_phong_hop">True</field>
+            <field name="suc_chua">8</field>
+            <field name="ngay_mua">2026-02-15</field>
+            <field name="gia_tri">100000000</field>
+            <field name="trang_thai">dang_su_dung</field>
+        </record>
+        <record id="demo_tai_san_hoi_truong" model="tai_san">
+            <field name="ma_tai_san">HT-01</field>
+            <field name="ten_tai_san">Hội Trường Lớn (Tầng 5)</field>
+            <field name="is_phong_hop">True</field>
+            <field name="suc_chua">100</field>
+            <field name="ngay_mua">2025-05-10</field>
+            <field name="gia_tri">1500000000</field>
+            <field name="trang_thai">dang_su_dung</field>
         </record>
 
-        <record id="demo_nhan_vien_03" model="nhan_vien">
-            <field name="ma_dinh_danh">NV003</field>
-            <field name="ho_ten_dem">Phạm Minh</field>
-            <field name="ten">C</field>
-        </record>
-
-        <record id="demo_nhan_vien_04" model="nhan_vien">
-            <field name="ma_dinh_danh">NV004</field>
-            <field name="ho_ten_dem">Lê Đức</field>
-            <field name="ten">D</field>
-        </record>
-
-        <record id="demo_nhan_vien_05" model="nhan_vien">
-            <field name="ma_dinh_danh">NV005</field>
-            <field name="ho_ten_dem">Hoàng Anh</field>
-            <field name="ten">E</field>
-        </record>
-
-        <record id="demo_nhan_vien_06" model="nhan_vien">
-            <field name="ma_dinh_danh">NV006</field>
-            <field name="ho_ten_dem">Võ Văn</field>
-            <field name="ten">F</field>
-        </record>
-
-        <record id="demo_nhan_vien_07" model="nhan_vien">
-            <field name="ma_dinh_danh">NV007</field>
-            <field name="ho_ten_dem">Đỗ Thị</field>
-            <field name="ten">G</field>
-        </record>
-
-        <record id="demo_nhan_vien_08" model="nhan_vien">
-            <field name="ma_dinh_danh">NV008</field>
-            <field name="ho_ten_dem">Bùi Văn</field>
-            <field name="ten">H</field>
-        </record>
-
-        <record id="demo_nhan_vien_09" model="nhan_vien">
-            <field name="ma_dinh_danh">NV009</field>
-            <field name="ho_ten_dem">Dương Thị</field>
-            <field name="ten">I</field>
-        </record>
-
-        <record id="demo_nhan_vien_10" model="nhan_vien">
-            <field name="ma_dinh_danh">NV010</field>
-            <field name="ho_ten_dem">Ngô Văn</field>
-            <field name="ten">J</field>
-        </record>
-
-        <record id="demo_nhan_vien_11" model="nhan_vien">
-            <field name="ma_dinh_danh">NV011</field>
-            <field name="ho_ten_dem">Vũ Thị</field>
-            <field name="ten">K</field>
-        </record>
-
-        <record id="demo_nhan_vien_12" model="nhan_vien">
-            <field name="ma_dinh_danh">NV012</field>
-            <field name="ho_ten_dem">Đinh Văn</field>
-            <field name="ten">L</field>
-        </record>
-
-        <record id="demo_nhan_vien_13" model="nhan_vien">
-            <field name="ma_dinh_danh">NV013</field>
-            <field name="ho_ten_dem">Tô Thị</field>
-            <field name="ten">M</field>
-        </record>
-
-        <record id="demo_nhan_vien_14" model="nhan_vien">
-            <field name="ma_dinh_danh">NV014</field>
-            <field name="ho_ten_dem">Ương Văn</field>
-            <field name="ten">N</field>
-        </record>
-
-        <record id="demo_nhan_vien_15" model="nhan_vien">
-            <field name="ma_dinh_danh">NV015</field>
-            <field name="ho_ten_dem">Hứa Thị</field>
-            <field name="ten">O</field>
-        </record>
-
-        <record id="demo_nhan_vien_16" model="nhan_vien">
-            <field name="ma_dinh_danh">NV016</field>
-            <field name="ho_ten_dem">Tạ Văn</field>
-            <field name="ten">P</field>
-        </record>
-
-        <record id="demo_nhan_vien_17" model="nhan_vien">
-            <field name="ma_dinh_danh">NV017</field>
-            <field name="ho_ten_dem">Quách Thị</field>
-            <field name="ten">Q</field>
-        </record>
-
-        <record id="demo_nhan_vien_18" model="nhan_vien">
-            <field name="ma_dinh_danh">NV018</field>
-            <field name="ho_ten_dem">Từ Văn</field>
-            <field name="ten">R</field>
-        </record>
-
-        <record id="demo_nhan_vien_19" model="nhan_vien">
-            <field name="ma_dinh_danh">NV019</field>
-            <field name="ho_ten_dem">Sơn Thị</field>
-            <field name="ten">S</field>
-        </record>
-
-        <record id="demo_nhan_vien_20" model="nhan_vien">
-            <field name="ma_dinh_danh">NV020</field>
-            <field name="ho_ten_dem">Ưu Văn</field>
-            <field name="ten">T</field>
-        </record>
-
-        <!-- Demo Thiết Bị -->
-        <record id="demo_thiet_bi_may_chieu_1" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB001</field>
-            <field name="ten_thiet_bi">Máy Chiếu Sony VPL-FHZ120</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
+        <!-- 3. Thiết Bị Phòng (thiet_bi_phong) - Liên kết với Tài sản (Phòng họp) -->
+        <record id="demo_thiet_bi_may_chieu_vip" model="thiet_bi_phong">
+            <field name="ma_thiet_bi">TB-MC-01</field>
+            <field name="ten_thiet_bi">Máy Chiếu Laser 4K Sony</field>
+            <field name="phong_hop_id" ref="demo_tai_san_phong_hop_vip"/>
             <field name="loai_thiet_bi">chieu</field>
-            <field name="hang_sx">Sony</field>
-            <field name="model">VPL-FHZ120</field>
             <field name="trang_thai">tot</field>
-            <field name="mo_ta">Máy chiếu độ sáng cao, phù hợp phòng lớn</field>
         </record>
-
-        <record id="demo_thiet_bi_dien_thoai" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB002</field>
-            <field name="ten_thiet_bi">Điện Thoại Hội Nghị Polycom</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="loai_thiet_bi">dien_thoai</field>
-            <field name="hang_sx">Polycom</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Điện thoại hội nghị chất lượng cao</field>
-        </record>
-
-        <record id="demo_thiet_bi_may_chieu_2" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB003</field>
-            <field name="ten_thiet_bi">Máy Chiếu Epson EB-2250U</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="loai_thiet_bi">chieu</field>
-            <field name="hang_sx">Epson</field>
-            <field name="model">EB-2250U</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Máy chiếu laser, độ phân giải cao</field>
-        </record>
-
-        <record id="demo_thiet_bi_bang_trang" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB004</field>
-            <field name="ten_thiet_bi">Bảng Trắng Điện Tử Samsung</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="loai_thiet_bi">bang_trang</field>
-            <field name="hang_sx">Samsung</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Bảng trắng có công nghệ cảm ứng</field>
-        </record>
-
-        <record id="demo_thiet_bi_ho_tro_ban" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB005</field>
-            <field name="ten_thiet_bi">Bàn Phím Longkey</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="loai_thiet_bi">ban_phim</field>
-            <field name="hang_sx">Longkey</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Bàn phím điều khiển đa công năng</field>
-        </record>
-
-        <record id="demo_thiet_bi_am_thanh" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB006</field>
-            <field name="ten_thiet_bi">Hệ Thống Âm Thanh Bose</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
+        <record id="demo_thiet_bi_am_thanh_ht" model="thiet_bi_phong">
+            <field name="ma_thiet_bi">TB-AT-01</field>
+            <field name="ten_thiet_bi">Hệ Thống Âm Thanh Bose Array</field>
+            <field name="phong_hop_id" ref="demo_tai_san_hoi_truong"/>
             <field name="loai_thiet_bi">am_thanh</field>
-            <field name="hang_sx">Bose</field>
             <field name="trang_thai">tot</field>
-            <field name="mo_ta">Hệ thống âm thanh surround cao cấp</field>
         </record>
-
-        <record id="demo_thiet_bi_camera" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB007</field>
-            <field name="ten_thiet_bi">Camera Hội Nghị Logitech</field>
-            <field name="phong_hop_id" ref="phong_hop_5" />
-            <field name="loai_thiet_bi">camera</field>
-            <field name="hang_sx">Logitech</field>
+        <record id="demo_thiet_bi_bang_tuong_tac" model="thiet_bi_phong">
+            <field name="ma_thiet_bi">TB-BTT-01</field>
+            <field name="ten_thiet_bi">Bảng Tương Tác Thông Minh Samsung Flip</field>
+            <field name="phong_hop_id" ref="demo_tai_san_phong_hop_thuong"/>
+            <field name="loai_thiet_bi">bang_tuong</field>
             <field name="trang_thai">tot</field>
-            <field name="mo_ta">Camera 4K cho video conference</field>
         </record>
 
-        <record id="demo_thiet_bi_micro" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB008</field>
-            <field name="ten_thiet_bi">Microphone Shure SM7B</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="loai_thiet_bi">micro</field>
-            <field name="hang_sx">Shure</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Microphone động chuyên nghiệp</field>
+        <!-- 4. Dịch vụ đi kèm (booking.service) -->
+        <record id="demo_service_teabreak_basic" model="booking.service">
+            <field name="name">Teabreak Tiêu Chuẩn</field>
+            <field name="description">Bao gồm trà, cà phê hòa tan, nước lọc và bánh quy ngọt.</field>
+            <field name="price">50000</field>
+            <field name="is_active">True</field>
+        </record>
+        <record id="demo_service_teabreak_premium" model="booking.service">
+            <field name="name">Teabreak Cao Cấp (Premium)</field>
+            <field name="description">Bao gồm cà phê pha máy (Espresso/Capuchino), trà Anh, hoa quả tươi theo mùa và bánh pastry.</field>
+            <field name="price">200000</field>
+            <field name="is_active">True</field>
+        </record>
+        <record id="demo_service_ho_tro_it" model="booking.service">
+            <field name="name">Hỗ Trợ Kỹ Thuật IT</field>
+            <field name="description">Có chuyên viên IT trực xuyên suốt để xử lý sự cố thiết bị và Video Conference.</field>
+            <field name="price">500000</field>
+            <field name="is_active">True</field>
         </record>
 
-        <record id="demo_thiet_bi_dieu_khien" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB009</field>
-            <field name="ten_thiet_bi">Remote Điều Khiển Universal</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="loai_thiet_bi">dieu_khien</field>
-            <field name="hang_sx">Philips</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Điều khiển từ xa toàn năng</field>
+        <!-- 5. Lịch Đặt Phòng (calendar.event) -->
+        <!-- Cuộc họp 1 -->
+        <record id="demo_calendar_event_ban_giam_doc" model="calendar.event">
+            <field name="name">Họp Giao Ban Ban Giám Đốc</field>
+            <field name="start" eval="(DateTime.today() + timedelta(days=1)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="stop" eval="(DateTime.today() + timedelta(days=1)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="phong_hop_id" ref="demo_tai_san_phong_hop_vip"/>
+            <field name="nguoi_dat_id" ref="demo_employee_admin_meeting"/>
+            <field name="so_nguoi_du_hop">15</field>
+            <field name="service_ids" eval="[(6, 0, [ref('demo_service_teabreak_premium'), ref('demo_service_ho_tro_it')])]"/>
+            <field name="description">Đánh giá kết quả kinh doanh quý trước và định hướng mục tiêu quý tới. Yêu cầu bộ phận IT chuẩn bị hệ thống họp trực tuyến với các chi nhánh.</field>
         </record>
 
-        <record id="demo_thiet_bi_may_chieu_3" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB010</field>
-            <field name="ten_thiet_bi">Máy Chiếu Laser Panasonic</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
-            <field name="loai_thiet_bi">chieu</field>
-            <field name="hang_sx">Panasonic</field>
-            <field name="model">PT-RZ970</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Máy chiếu laser công suất cao</field>
+        <!-- Cuộc họp 2 -->
+        <record id="demo_calendar_event_dao_tao" model="calendar.event">
+            <field name="name">Đào Tạo Nhập Môn Nhân Viên Mới</field>
+            <field name="start" eval="(DateTime.today() + timedelta(days=2)).strftime('%Y-%m-%d 14:00:00')"/>
+            <field name="stop" eval="(DateTime.today() + timedelta(days=2)).strftime('%Y-%m-%d 17:00:00')"/>
+            <field name="phong_hop_id" ref="demo_tai_san_hoi_truong"/>
+            <field name="nguoi_dat_id" ref="demo_employee_user_meeting"/>
+            <field name="so_nguoi_du_hop">50</field>
+            <field name="service_ids" eval="[(6, 0, [ref('demo_service_teabreak_basic')])]"/>
+            <field name="description">Phổ biến nội quy công ty, văn hóa doanh nghiệp và các quy trình làm việc cơ bản cho đợt tuyển dụng nhân sự mới.</field>
         </record>
 
-        <record id="demo_thiet_bi_may_chieu_4" model="thiet_bi_phong">
-            <field name="ma_thiet_bi">TB011</field>
-            <field name="ten_thiet_bi">Máy Chiếu Sony VPL-FHZ90</field>
-            <field name="phong_hop_id" ref="phong_hop_7" />
-            <field name="loai_thiet_bi">chieu</field>
-            <field name="hang_sx">Sony</field>
-            <field name="model">VPL-FHZ90</field>
-            <field name="trang_thai">tot</field>
-            <field name="mo_ta">Máy chiếu chiết tối ưu cho phòng nhỏ</field>
+        <!-- Cuộc họp 3 -->
+        <record id="demo_calendar_event_thao_luan_du_an" model="calendar.event">
+            <field name="name">Thảo Luận Yêu Cầu Dự Án X</field>
+            <field name="start" eval="(DateTime.today() + timedelta(days=3)).strftime('%Y-%m-%d 09:30:00')"/>
+            <field name="stop" eval="(DateTime.today() + timedelta(days=3)).strftime('%Y-%m-%d 11:30:00')"/>
+            <field name="phong_hop_id" ref="demo_tai_san_phong_hop_thuong"/>
+            <field name="nguoi_dat_id" ref="demo_employee_user_meeting"/>
+            <field name="so_nguoi_du_hop">5</field>
+            <field name="description">Cùng phòng Marketing lên kịch bản cho chiến dịch ra mắt sản phẩm X cuối năm nay.</field>
         </record>
 
-        <!-- Demo Đặt Phòng -->
-        <record id="demo_dat_phong_1" model="dat_phong">
-            <field name="ma_dat_phong">DP001</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Họp Lập Kế Hoạch Q1</field>
-            <field name="ngay_bat_dau">2026-02-01 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-01 10:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Cuộc họp lập kế hoạch cho quý I năm 2026</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu và bảng trắng</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">15</field>
+        <!-- 6. Tóm Tắt AI (ai.summarization) -->
+        <record id="demo_ai_summary_du_an_x" model="ai.summarization">
+            <field name="event_id" ref="demo_calendar_event_thao_luan_du_an"/>
+            <field name="trang_thai">hoan_thanh</field>
+            <field name="ai_provider">openai</field>
+            <field name="mo_ta_goc">Cùng phòng Marketing lên kịch bản cho chiến dịch ra mắt sản phẩm X cuối năm nay.</field>
+            <field name="tom_tat_ai">TÓM TẮT CUỘC HỌP (Được tạo bởi AI):
+1. Mục tiêu: Brainstorming kịch bản truyền thông cho sản phẩm X.
+2. Đối tượng tham gia: Team Marketing và Sale.
+3. Kế hoạch (Dự thảo): Chạy Teaser campaign vào T11, ra mắt chính thức vào đầu T12. Yêu cầu ngân sách 20% cho Social Media.
+4. Action Items: Team Design chuN bị Key Visual vào cuối tuần sau.</field>
+            <field name="thoi_gian_xu_ly">2.45</field>
         </record>
 
-        <record id="demo_dat_phong_2" model="dat_phong">
-            <field name="ma_dat_phong">DP002</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Tuần Họp Đội Bán Hàng</field>
-            <field name="ngay_bat_dau">2026-02-02 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-02 11:00:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Cuộc họp đội bán hàng hàng tuần</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">8</field>
+        <!-- 7. Thông Báo Telegram (telegram.notification) -->
+        <record id="demo_telegram_notif_giao_ban" model="telegram.notification">
+            <field name="event_id" ref="demo_calendar_event_ban_giam_doc"/>
+            <field name="nhan_vien_id" ref="demo_employee_admin_meeting"/>
+            <field name="loai_thong_bao">nhac_nho</field>
+            <field name="trang_thai">da_gui</field>
+            <field name="noi_dung">[NHẮC NHỞ] Chào Nguyễn Quản Trị, bạn có lịch "Họp Giao Ban Ban Giám Đốc" vào 08:00 sáng mai tại Phòng Họp VIP (Tầng 3). Vui lòng có mặt đúng giờ. Trân trọng!</field>
         </record>
 
-        <record id="demo_dat_phong_3" model="dat_phong">
-            <field name="ma_dat_phong">DP003</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Đào Tạo Kỹ Năng Giao Tiếp</field>
-            <field name="ngay_bat_dau">2026-02-03 08:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-03 12:00:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Chương trình đào tạo kỹ năng giao tiếp cho nhân viên</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, bảng trắng, và hệ thống âm thanh</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">25</field>
-        </record>
-
-        <record id="demo_dat_phong_4" model="dat_phong">
-            <field name="ma_dat_phong">DP004</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Họp Ban Giám Đốc Quý 1</field>
-            <field name="ngay_bat_dau">2026-02-04 14:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-04 15:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Cuộc họp ban giám đốc quý I</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">12</field>
-        </record>
-
-        <record id="demo_dat_phong_5" model="dat_phong">
-            <field name="ma_dat_phong">DP005</field>
-            <field name="phong_hop_id" ref="phong_hop_5" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Workshop Sáng Tạo Sản Phẩm</field>
-            <field name="ngay_bat_dau">2026-02-05 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-05 12:00:00</field>
-            <field name="loai_hop">workshop</field>
-            <field name="mo_ta">Workshop sáng tạo sản phẩm mới</field>
-            <field name="yeu_cau_dac_biet">Cần bảng trắng và laptop</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">10</field>
-        </record>
-
-        <record id="demo_dat_phong_6" model="dat_phong">
-            <field name="ma_dat_phong">DP006</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Seminar Quốc Tế Công Nghệ</field>
-            <field name="ngay_bat_dau">2026-02-06 08:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-06 17:00:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Seminar về công nghệ mới với diễn giả quốc tế</field>
-            <field name="yeu_cau_dac_biet">Cần đồng thời dùng 2 máy chiếu, hệ thống âm thanh cao cấp</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">45</field>
-        </record>
-
-        <record id="demo_dat_phong_7" model="dat_phong">
-            <field name="ma_dat_phong">DP007</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Cuộc Họp Với Khách Hàng A</field>
-            <field name="ngay_bat_dau">2026-02-10 13:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-10 14:30:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Cuộc họp với đại diện khách hàng A thảo luận hợp đồng</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">6</field>
-        </record>
-
-        <record id="demo_dat_phong_8" model="dat_phong">
-            <field name="ma_dat_phong">DP008</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Họp Đánh Giá Hiệu Suất Tháng 1</field>
-            <field name="ngay_bat_dau">2026-02-11 10:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-11 11:30:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Đánh giá kết quả công việc tháng 1</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">7</field>
-        </record>
-
-        <record id="demo_dat_phong_9" model="dat_phong">
-            <field name="ma_dat_phong">DP009</field>
-            <field name="phong_hop_id" ref="phong_hop_7" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">1:1 với Giám Đốc Bộ Phận</field>
-            <field name="ngay_bat_dau">2026-02-12 15:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-12 15:30:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Cuộc họp 1-1 giữa nhân viên và giám đốc bộ phận</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">2</field>
-        </record>
-
-        <record id="demo_dat_phong_10" model="dat_phong">
-            <field name="ma_dat_phong">DP010</field>
-            <field name="phong_hop_id" ref="phong_hop_8" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">1:1 với Nhân Viên Khác</field>
-            <field name="ngay_bat_dau">2026-02-13 16:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-13 16:30:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Thảo luận phát triển sự nghiệp</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">2</field>
-        </record>
-
-        <record id="demo_dat_phong_11" model="dat_phong">
-            <field name="ma_dat_phong">DP011</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Đào Tạo Hệ Thống ERP Mới</field>
-            <field name="ngay_bat_dau">2026-02-14 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-14 12:00:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Đào tạo toàn công ty về hệ thống ERP mới</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, máy tính demo, hệ thống âm thanh</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">30</field>
-        </record>
-
-        <record id="demo_dat_phong_12" model="dat_phong">
-            <field name="ma_dat_phong">DP012</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Họp Tập Huấn An Toàn Lao Động</field>
-            <field name="ngay_bat_dau">2026-02-17 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-17 11:30:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Tập huấn thường niên về an toàn lao động</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu và video clip</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">20</field>
-        </record>
-
-        <record id="demo_dat_phong_13" model="dat_phong">
-            <field name="ma_dat_phong">DP013</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Hội Thảo Tiếp Thị Số</field>
-            <field name="ngay_bat_dau">2026-02-18 08:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-18 16:00:00</field>
-            <field name="loai_hop">workshop</field>
-            <field name="mo_ta">Hội thảo toàn ngày về chiến lược tiếp thị số</field>
-            <field name="yeu_cau_dac_biet">Cần 2 máy chiếu, bảng trắng, wifi mạnh</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">40</field>
-        </record>
-
-        <record id="demo_dat_phong_14" model="dat_phong">
-            <field name="ma_dat_phong">DP014</field>
-            <field name="phong_hop_id" ref="phong_hop_5" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Team Building Nhân Sự</field>
-            <field name="ngay_bat_dau">2026-02-20 14:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-20 16:00:00</field>
-            <field name="loai_hop">khac</field>
-            <field name="mo_ta">Hoạt động team building của bộ phận nhân sự</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">12</field>
-        </record>
-
-        <record id="demo_dat_phong_15" model="dat_phong">
-            <field name="ma_dat_phong">DP015</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Họp Lập Kế Hoạch Chiến Lược 2026</field>
-            <field name="ngay_bat_dau">2026-02-21 09:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-21 12:00:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Cuộc họp lập kế hoạch chiến lược toàn công ty 2026</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, laptop kết nối, bảng trắng</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">18</field>
-        </record>
-
-        <!-- 30 Đặt Phòng Bổ Sung Với Nhiều Loại Cuộc Họp -->
-        <record id="demo_dat_phong_16" model="dat_phong">
-            <field name="ma_dat_phong">DP016</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_02"/>
-            <field name="tieu_de_hop">Standup Meeting - Team IT</field>
-            <field name="ngay_bat_dau">2026-02-02 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-02 10:15:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Standup hàng ngày của team IT</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">8</field>
-        </record>
-
-        <record id="demo_dat_phong_17" model="dat_phong">
-            <field name="ma_dat_phong">DP017</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_03"/>
-            <field name="tieu_de_hop">Review Dự Án Q1</field>
-            <field name="ngay_bat_dau">2026-02-03 14:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-03 15:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Review tiến độ dự án quý 1 2026</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu để trình bày slide</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">12</field>
-        </record>
-
-        <record id="demo_dat_phong_18" model="dat_phong">
-            <field name="ma_dat_phong">DP018</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_04"/>
-            <field name="tieu_de_hop">Tuyên Truyền Nội Bộ</field>
-            <field name="ngay_bat_dau">2026-02-04 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-04 10:00:00</field>
-            <field name="loai_hop">khac</field>
-            <field name="mo_ta">Tuyên truyền chính sách công ty mới</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">25</field>
-        </record>
-
-        <record id="demo_dat_phong_19" model="dat_phong">
-            <field name="ma_dat_phong">DP019</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_05"/>
-            <field name="tieu_de_hop">Hội Thảo Phát Triển Kỹ Năng</field>
-            <field name="ngay_bat_dau">2026-02-05 08:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-05 16:30:00</field>
-            <field name="loai_hop">workshop</field>
-            <field name="mo_ta">Workshop toàn ngày phát triển kỹ năng quản lý</field>
-            <field name="yeu_cau_dac_biet">Cần 2 máy chiếu, bảng trắng, khăn giấy</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">35</field>
-        </record>
-
-        <record id="demo_dat_phong_20" model="dat_phong">
-            <field name="ma_dat_phong">DP020</field>
-            <field name="phong_hop_id" ref="phong_hop_7" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_06"/>
-            <field name="tieu_de_hop">1:1 Coaching</field>
-            <field name="ngay_bat_dau">2026-02-06 15:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-06 15:45:00</field>
-            <field name="loai_hop">hop_1on1</field>
-            <field name="mo_ta">Cuộc hướng dẫn riêng 1-1 với quản lý</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">2</field>
-        </record>
-
-        <record id="demo_dat_phong_21" model="dat_phong">
-            <field name="ma_dat_phong">DP021</field>
-            <field name="phong_hop_id" ref="phong_hop_8" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_07"/>
-            <field name="tieu_de_hop">Brainstorming Session</field>
-            <field name="ngay_bat_dau">2026-02-07 10:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-07 11:45:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Buổi brainstorming ý tưởng sản phẩm mới</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">6</field>
-        </record>
-
-        <record id="demo_dat_phong_22" model="dat_phong">
-            <field name="ma_dat_phong">DP022</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_08"/>
-            <field name="tieu_de_hop">Đào Tạo Hệ Thống Nhân Sự</field>
-            <field name="ngay_bat_dau">2026-02-08 13:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-08 15:00:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Đào tạo sử dụng hệ thống quản lý nhân sự</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, máy tính demo</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">20</field>
-        </record>
-
-        <record id="demo_dat_phong_23" model="dat_phong">
-            <field name="ma_dat_phong">DP023</field>
-            <field name="phong_hop_id" ref="phong_hop_5" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_09"/>
-            <field name="tieu_de_hop">Team Lunch Meeting</field>
-            <field name="ngay_bat_dau">2026-02-09 12:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-09 13:00:00</field>
-            <field name="loai_hop">khac</field>
-            <field name="mo_ta">Ăn trưa gặp mặt team</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">10</field>
-        </record>
-
-        <record id="demo_dat_phong_24" model="dat_phong">
-            <field name="ma_dat_phong">DP024</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_10"/>
-            <field name="tieu_de_hop">Client Presentation</field>
-            <field name="ngay_bat_dau">2026-02-10 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-10 11:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Trình bày giải pháp cho khách hàng</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu chất lượng cao, wifi mạnh</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">8</field>
-        </record>
-
-        <record id="demo_dat_phong_25" model="dat_phong">
-            <field name="ma_dat_phong">DP025</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_11"/>
-            <field name="tieu_de_hop">Họp Ban Quản Trị</field>
-            <field name="ngay_bat_dau">2026-02-11 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-11 11:00:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Họp định kỳ ban quản trị công ty</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, bảng trắng, điện thoại hội nghị</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">5</field>
-        </record>
-
-        <record id="demo_dat_phong_26" model="dat_phong">
-            <field name="ma_dat_phong">DP026</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_12"/>
-            <field name="tieu_de_hop">Đào Tạo An Toàn Thông Tin</field>
-            <field name="ngay_bat_dau">2026-02-12 14:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-12 15:30:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Đào tạo về an toàn thông tin và bảo mật dữ liệu</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">30</field>
-        </record>
-
-        <record id="demo_dat_phong_27" model="dat_phong">
-            <field name="ma_dat_phong">DP027</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_13"/>
-            <field name="tieu_de_hop">Seminar Thương Mại Điện Tử</field>
-            <field name="ngay_bat_dau">2026-02-13 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-13 12:00:00</field>
-            <field name="loai_hop">workshop</field>
-            <field name="mo_ta">Hội thảo về xu hướng thương mại điện tử</field>
-            <field name="yeu_cau_dac_biet">Cần 2 máy chiếu, âm thanh chuyên nghiệp</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">45</field>
-        </record>
-
-        <record id="demo_dat_phong_28" model="dat_phong">
-            <field name="ma_dat_phong">DP028</field>
-            <field name="phong_hop_id" ref="phong_hop_7" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_14"/>
-            <field name="tieu_de_hop">Tư Vấn Tài Chính Cá Nhân</field>
-            <field name="ngay_bat_dau">2026-02-14 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-14 10:45:00</field>
-            <field name="loai_hop">hop_1on1</field>
-            <field name="mo_ta">Tư vấn lập kế hoạch tài chính cá nhân</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">2</field>
-        </record>
-
-        <record id="demo_dat_phong_29" model="dat_phong">
-            <field name="ma_dat_phong">DP029</field>
-            <field name="phong_hop_id" ref="phong_hop_8" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_15"/>
-            <field name="tieu_de_hop">Brainstorm Chiến Dịch Marketing</field>
-            <field name="ngay_bat_dau">2026-02-15 14:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-15 15:30:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Brainstorm ý tưởng chiến dịch marketing 2026</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">7</field>
-        </record>
-
-        <record id="demo_dat_phong_30" model="dat_phong">
-            <field name="ma_dat_phong">DP030</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_16"/>
-            <field name="tieu_de_hop">Đào Tạo Kỹ Năng Giao Tiếp</field>
-            <field name="ngay_bat_dau">2026-02-16 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-16 12:00:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Đào tạo kỹ năng giao tiếp hiệu quả</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, video clip</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">25</field>
-        </record>
-
-        <record id="demo_dat_phong_31" model="dat_phong">
-            <field name="ma_dat_phong">DP031</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_17"/>
-            <field name="tieu_de_hop">Review Kết Quả Bán Hàng</field>
-            <field name="ngay_bat_dau">2026-02-17 08:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-17 09:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Review kết quả bán hàng tháng 1</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu để hiển thị dashboard bán hàng</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">15</field>
-        </record>
-
-        <record id="demo_dat_phong_32" model="dat_phong">
-            <field name="ma_dat_phong">DP032</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_18"/>
-            <field name="tieu_de_hop">Họp Phát Triển Sản Phẩm</field>
-            <field name="ngay_bat_dau">2026-02-18 13:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-18 14:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Họp phát triển tính năng sản phẩm mới</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">10</field>
-        </record>
-
-        <record id="demo_dat_phong_33" model="dat_phong">
-            <field name="ma_dat_phong">DP033</field>
-            <field name="phong_hop_id" ref="phong_hop_5" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_19"/>
-            <field name="tieu_de_hop">Team Building Activities</field>
-            <field name="ngay_bat_dau">2026-02-19 15:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-19 17:00:00</field>
-            <field name="loai_hop">khac</field>
-            <field name="mo_ta">Hoạt động team building gắn kết đội ngũ</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">12</field>
-        </record>
-
-        <record id="demo_dat_phong_34" model="dat_phong">
-            <field name="ma_dat_phong">DP034</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_20"/>
-            <field name="tieu_de_hop">Họp Cân Bằng Công Việc - Cuộc Sống</field>
-            <field name="ngay_bat_dau">2026-02-20 14:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-20 15:00:00</field>
-            <field name="loai_hop">khac</field>
-            <field name="mo_ta">Thảo luận về cân bằng công việc và cuộc sống</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">20</field>
-        </record>
-
-        <record id="demo_dat_phong_35" model="dat_phong">
-            <field name="ma_dat_phong">DP035</field>
-            <field name="phong_hop_id" ref="phong_hop_6" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_to_chuc"/>
-            <field name="tieu_de_hop">Hội Thảo Lãnh Đạo Thay Đổi</field>
-            <field name="ngay_bat_dau">2026-02-21 09:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-21 17:00:00</field>
-            <field name="loai_hop">workshop</field>
-            <field name="mo_ta">Workshop toàn ngày về lãnh đạo thay đổi</field>
-            <field name="yeu_cau_dac_biet">Cần 2 máy chiếu, bảng trắng lớn, cà phê/nước</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">40</field>
-        </record>
-
-        <record id="demo_dat_phong_36" model="dat_phong">
-            <field name="ma_dat_phong">DP036</field>
-            <field name="phong_hop_id" ref="phong_hop_7" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_02"/>
-            <field name="tieu_de_hop">Tư Vấn Phát Triển Sự Nghiệp</field>
-            <field name="ngay_bat_dau">2026-02-22 11:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-22 11:45:00</field>
-            <field name="loai_hop">hop_1on1</field>
-            <field name="mo_ta">Tư vấn kế hoạch phát triển sự nghiệp dài hạn</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">2</field>
-        </record>
-
-        <record id="demo_dat_phong_37" model="dat_phong">
-            <field name="ma_dat_phong">DP037</field>
-            <field name="phong_hop_id" ref="phong_hop_8" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_03"/>
-            <field name="tieu_de_hop">Session Chia Sẻ Kinh Nghiệm</field>
-            <field name="ngay_bat_dau">2026-02-23 15:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-23 16:30:00</field>
-            <field name="loai_hop">hop_binh_thuong</field>
-            <field name="mo_ta">Chia sẻ kinh nghiệm trong các dự án thành công</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">8</field>
-        </record>
-
-        <record id="demo_dat_phong_38" model="dat_phong">
-            <field name="ma_dat_phong">DP038</field>
-            <field name="phong_hop_id" ref="phong_hop_1" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_04"/>
-            <field name="tieu_de_hop">Đào Tạo Công Nghệ Mới</field>
-            <field name="ngay_bat_dau">2026-02-24 10:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-24 12:00:00</field>
-            <field name="loai_hop">tap_huan</field>
-            <field name="mo_ta">Đào tạo về công nghệ AI và Machine Learning</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, máy tính mạnh để chạy demo</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">20</field>
-        </record>
-
-        <record id="demo_dat_phong_39" model="dat_phong">
-            <field name="ma_dat_phong">DP039</field>
-            <field name="phong_hop_id" ref="phong_hop_2" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_05"/>
-            <field name="tieu_de_hop">Họp Đánh Giá Hiệu Suất</field>
-            <field name="ngay_bat_dau">2026-02-25 09:30:00</field>
-            <field name="ngay_ket_thuc">2026-02-25 10:30:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Họp đánh giá hiệu suất công việc 6 tháng</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">6</field>
-        </record>
-
-        <record id="demo_dat_phong_40" model="dat_phong">
-            <field name="ma_dat_phong">DP040</field>
-            <field name="phong_hop_id" ref="phong_hop_3" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_06"/>
-            <field name="tieu_de_hop">Họp Hoạch Định Quân Sự Kinh Doanh</field>
-            <field name="ngay_bat_dau">2026-02-26 08:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-26 10:00:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Hoạch định chiến lược kinh doanh 2026-2030</field>
-            <field name="yeu_cau_dac_biet">Cần máy chiếu, bảng trắng, máy ghi âm</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">8</field>
-        </record>
-
-        <record id="demo_dat_phong_41" model="dat_phong">
-            <field name="ma_dat_phong">DP041</field>
-            <field name="phong_hop_id" ref="phong_hop_4" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_07"/>
-            <field name="tieu_de_hop">Hội Nghị Khách Hàng Chiến Lược</field>
-            <field name="ngay_bat_dau">2026-02-27 14:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-27 16:00:00</field>
-            <field name="loai_hop">hop_ban</field>
-            <field name="mo_ta">Hội nghị với khách hàng chiến lược lớn</field>
-            <field name="yeu_cau_dac_biet">Cần phòng sang trọng, máy chiếu HD, cà phê cao cấp</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">5</field>
-        </record>
-
-        <record id="demo_dat_phong_42" model="dat_phong">
-            <field name="ma_dat_phong">DP042</field>
-            <field name="phong_hop_id" ref="phong_hop_5" />
-            <field name="nhan_vien_to_chuc_id" ref="demo_nhan_vien_08"/>
-            <field name="tieu_de_hop">Team Outing Planning</field>
-            <field name="ngay_bat_dau">2026-02-28 16:00:00</field>
-            <field name="ngay_ket_thuc">2026-02-28 17:00:00</field>
-            <field name="loai_hop">khac</field>
-            <field name="mo_ta">Lập kế hoạch hoạt động team outing quý 1</field>
-            <field name="trang_thai">da_xac_nhan</field>
-            <field name="so_luong_du_kien">10</field>
+        <record id="demo_telegram_notif_dao_tao" model="telegram.notification">
+            <field name="event_id" ref="demo_calendar_event_dao_tao"/>
+            <field name="nhan_vien_id" ref="demo_employee_user_meeting"/>
+            <field name="loai_thong_bao">xac_nhan</field>
+            <field name="trang_thai">cho_gui</field>
+            <field name="noi_dung">[XÁC NHẬN] Chào Trần Nhân Viên, lịch Đào Tạo Nhập Môn Nhân Viên Mới của bạn đã được xác nhận. Địa điểm: Hội Trường Lớn (Tầng 5). Số lượng: 50 người. Cảm ơn bạn!</field>
         </record>
 
     </data>

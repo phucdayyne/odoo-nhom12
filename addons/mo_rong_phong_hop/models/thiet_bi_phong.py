@@ -9,9 +9,9 @@ class ThietBiPhong(models.Model):
     _rec_name = 'ten_thiet_bi'
 
     # Thông tin cơ bản
-    ma_thiet_bi = fields.Char('Mã Thiết Bị', required=True, unique=True, index=True)
+    ma_thiet_bi = fields.Char('Mã Thiết Bị', required=True, index=True)
     ten_thiet_bi = fields.Char('Tên Thiết Bị', required=True)
-    phong_hop_id = fields.Many2one('phong_hop', 'Phòng Họp', required=True, ondelete='cascade')
+    phong_hop_id = fields.Many2one('tai_san', 'Phòng Họp', domain="[('is_phong_hop', '=', True)]", required=True, ondelete='cascade')
 
     # Tham chiếu tới tài sản (nếu có)
     tai_san_id = fields.Many2one('tai_san', 'Tài Sản Liên Kết')

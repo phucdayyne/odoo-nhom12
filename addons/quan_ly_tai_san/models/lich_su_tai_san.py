@@ -11,7 +11,7 @@ class LichSuTaiSan(models.Model):
     _order = 'ngay_tao desc'
 
     # Thông tin cơ bản
-    ma_lich_su = fields.Char('Mã Lịch Sử', required=True, unique=True, index=True)
+    ma_lich_su = fields.Char('Mã Lịch Sử', required=True, index=True)
     tai_san_id = fields.Many2one('tai_san', 'Tài Sản', required=True, ondelete='cascade')
     ngay_tao = fields.Date('Ngày Tạo', default=fields.Date.today, required=True)
 

@@ -12,9 +12,9 @@ class PhanBoTaiSan(models.Model):
     _order = 'ngay_cap_phat desc'
 
     # Thông tin cơ bản
-    ma_phan_bo = fields.Char('Mã Phân Bổ', required=True, unique=True, index=True)
+    ma_phan_bo = fields.Char('Mã Phân Bổ', required=True, index=True)
     tai_san_id = fields.Many2one('tai_san', 'Tài Sản', required=True, ondelete='cascade')
-    nhan_vien_id = fields.Many2one('nhan_vien', 'Nhân Viên', required=True, ondelete='restrict')
+    nhan_vien_id = fields.Many2one('hr.employee', 'Nhân Viên', required=True, ondelete='restrict')
 
     # Thông tin phân bổ
     ngay_cap_phat = fields.Date('Ngày Cấp Phát', required=True, default=fields.Date.today)

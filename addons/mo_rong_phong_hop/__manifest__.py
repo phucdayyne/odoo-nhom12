@@ -26,19 +26,18 @@
     'version': '15.0.1.0.0',
 
     # Module dependencies
-    'depends': ['base', 'calendar', 'hr', 'nhan_su', 'quan_ly_tai_san', 'mail'],
+    'depends': ['base', 'calendar', 'hr', 'quan_ly_tai_san', 'mail'],
 
     # Data files
     'data': [
         'security/ir.model.access.csv',
         'data/email_template_dat_phong.xml',  # Email template (simplified version)
-        'views/phong_hop_views.xml',
+        'views/menu_root.xml',  # Root menu FIRST
+        'views/calendar_event_inherit_views.xml',
         'views/thiet_bi_phong_views.xml',
-        'views/dat_phong_views.xml',
         'views/dashboard_views.xml',  # Dashboard & Reports
         'views/ai_integration_views.xml',  # AI & Telegram Integration
-        'views/menu.xml',
-        'data/phong_hop_data.xml',
+        'views/menu.xml',  # Submenus LAST
     ],
     
     # Assets for web (CSS/JS)

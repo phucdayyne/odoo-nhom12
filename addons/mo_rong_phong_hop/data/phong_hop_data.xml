@@ -121,5 +121,64 @@
             <field name="mo_ta">Phòng thảo luận nhỏ gọn</field>
         </record>
 
+        <record id="phong_hop_9" model="phong_hop">
+            <field name="ma_phong">PH009</field>
+            <field name="ten_phong">Phòng Họp Điều Hành</field>
+            <field name="tang">3</field>
+            <field name="vi_tri">Tầng 3, Khu Trung Tâm</field>
+            <field name="loai_phong">hop_len</field>
+            <field name="so_cho_ngoi">18</field>
+            <field name="kich_thuoc">65</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_ban_phim_longkey">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="co_cong_suat_dien">True</field>
+            <field name="mo_ta">Phòng họp ban điều hành, trang bị đầy đủ</field>
+            <field name="sdt_lien_he">02-1234-5682</field>
+            <field name="email_lien_he">phong_dieu_hanh@company.com</field>
+        </record>
+
+        <record id="phong_hop_10" model="phong_hop">
+            <field name="ma_phong">PH010</field>
+            <field name="ten_phong">Phòng Sáng Tạo</field>
+            <field name="tang">2</field>
+            <field name="vi_tri">Tầng 2, Góc Đông Nam</field>
+            <field name="loai_phong">thao_luan</field>
+            <field name="so_cho_ngoi">12</field>
+            <field name="kich_thuoc">40</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="mo_ta">Không gian sáng tạo cho brainstorming, trang trí hiện đại</field>
+        </record>
+
+        <record id="phong_hop_11" model="phong_hop">
+            <field name="ma_phong">PH011</field>
+            <field name="ten_phong">Phòng Hội Nghị Truyền Hình</field>
+            <field name="tang">1</field>
+            <field name="vi_tri">Tầng 1, Khu Phía Đông Bắc</field>
+            <field name="loai_phong">hop_len</field>
+            <field name="so_cho_ngoi">15</field>
+            <field name="kich_thuoc">55</field>
+            <field name="co_may_chieu">True</field>
+            <field name="co_wifi">True</field>
+            <field name="co_dieu_hoa">True</field>
+            <field name="co_cong_suat_dien">True</field>
+            <field name="mo_ta">Phòng họp trực tuyến, tích hợp camera và micro chuyên nghiệp</field>
+            <field name="sdt_lien_he">02-1234-5683</field>
+        </record>
+
+        <record id="phong_hop_12" model="phong_hop">
+            <field name="ma_phong">PH012</field>
+            <field name="ten_phong">Phòng Họp Nhanh</field>
+            <field name="tang">1</field>
+            <field name="vi_tri">Tầng 1, Góc Tây Nam</field>
+            <field name="loai_phong">hop_nho</field>
+            <field name="so_cho_ngoi">6</field>
+            <field name="kich_thuoc">18</field>
+            <field name="co_wifi">True</field>
+            <field name="mo_ta">Phòng họp nhanh cho daily standup meeting</field>
+        </record>
+
     </data>
 </odoo>

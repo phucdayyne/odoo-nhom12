@@ -16,12 +16,30 @@ __pycache__/
 # hg stuff
 *.orig
 status
-# odoo filestore
+# odoo filestore & default system files
 odoo/filestore
-# maintenance migration scripts
-odoo/addons/base/maintenance
+odoo/
+addons/*
+!addons/quan_ly_tai_san
+!addons/mo_rong_phong_hop
+debian/
+doc/
+docs/
+setup/
+*.pdf
+*.pptx
+*.docx
+*.txt
+
 # window installation config file
 /odoo.conf
+/odoo-*.conf
+/docker-compose*.yml
+/odoo-bin.py
+/odoo-bin
+/create_db.py
+/script*
+/validate_modules.py
 
 # generated for windows installer?
 install/win32/*.bat

@@ -11,7 +11,7 @@ class LoaiTaiSan(models.Model):
 
     ten_loai = fields.Char('Tên Loại Tài Sản', required=True, index=True)
     mo_ta = fields.Text('Mô Tả')
-    ma_loai = fields.Char('Mã Loại', required=True, unique=True)
+    ma_loai = fields.Char('Mã Loại', required=True)
     tieu_chuan = fields.Text('Tiêu Chuẩn/Thông Số Kỹ Thuật')
     ghi_chu = fields.Text('Ghi Chú')
 
